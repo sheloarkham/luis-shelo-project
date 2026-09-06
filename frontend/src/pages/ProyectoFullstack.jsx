@@ -41,6 +41,15 @@ const roadmapSteps = [
     link: 'https://matrix3d.co/producto/logica-de-programacion-2a-edicion/',
     linkLabel: 'Ver libro',
   },
+  {
+    id: 5,
+    title: 'Python Essentials 1',
+    status: 'pendiente',
+    platform: 'Cisco NetAcad',
+    description: 'Fundamentos de Python: variables, funciones, estructuras de control y primeros scripts.',
+    link: 'https://www.netacad.com/es/courses/python-essentials-1?courseLang=es-XL',
+    linkLabel: 'Ir al curso',
+  },
 ]
 
 const STATUS = {
