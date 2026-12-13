@@ -30,7 +30,7 @@
 }
 
 .mist-transition__fog {
-  filter: blur(32px);
+  filter: blur(8px);
   opacity: 0;
   mix-blend-mode: screen;
 }
@@ -45,19 +45,19 @@
   background:
     radial-gradient(circle at 55% 35%, rgba(80, 180, 200, 0.35), transparent 55%),
     radial-gradient(circle at 42% 72%, rgba(4, 14, 24, 0.9), transparent 60%);
-  filter: blur(44px);
+  filter: blur(10px);
 }
 
 .mist-transition__fog--3 {
   background:
     radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.92), transparent 68%);
   mix-blend-mode: normal;
-  filter: blur(22px);
+  filter: blur(6px);
 }
 
 .mist-transition__wisp {
   border-radius: 50%;
-  filter: blur(38px);
+  filter: blur(10px);
   opacity: 0;
   mix-blend-mode: screen;
 }
@@ -154,60 +154,60 @@
 /* Forward: neblina entra desde la derecha */
 .mist-transition--forward.mist-transition--closing .mist-transition__sweep {
   left: 100%;
-  animation: mistSweepCloseForward 0.78s cubic-bezier(0.62, 0, 0.22, 1) forwards;
+  animation: mistSweepCloseForward 0.28s cubic-bezier(0.62, 0, 0.22, 1) forwards;
 }
 
 .mist-transition--forward.mist-transition--closing .mist-transition__sweep-edge {
   left: 100%;
-  animation: mistEdgeCloseForward 0.78s cubic-bezier(0.62, 0, 0.22, 1) forwards;
+  animation: mistEdgeCloseForward 0.28s cubic-bezier(0.62, 0, 0.22, 1) forwards;
 }
 
 .mist-transition--forward.mist-transition--opening .mist-transition__sweep {
   left: -58%;
-  animation: mistSweepOpenForward 0.86s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: mistSweepOpenForward 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .mist-transition--forward.mist-transition--opening .mist-transition__sweep-edge {
   left: -3px;
-  animation: mistEdgeOpenForward 0.86s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: mistEdgeOpenForward 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Backward: neblina entra desde la izquierda */
 .mist-transition--backward.mist-transition--closing .mist-transition__sweep {
   right: 100%;
   left: auto;
-  animation: mistSweepCloseBackward 0.78s cubic-bezier(0.62, 0, 0.22, 1) forwards;
+  animation: mistSweepCloseBackward 0.28s cubic-bezier(0.62, 0, 0.22, 1) forwards;
 }
 
 .mist-transition--backward.mist-transition--closing .mist-transition__sweep-edge {
   right: 100%;
   left: auto;
-  animation: mistEdgeCloseBackward 0.78s cubic-bezier(0.62, 0, 0.22, 1) forwards;
+  animation: mistEdgeCloseBackward 0.28s cubic-bezier(0.62, 0, 0.22, 1) forwards;
 }
 
 .mist-transition--backward.mist-transition--opening .mist-transition__sweep {
   right: -58%;
   left: auto;
-  animation: mistSweepOpenBackward 0.86s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: mistSweepOpenBackward 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .mist-transition--backward.mist-transition--opening .mist-transition__sweep-edge {
   right: -3px;
   left: auto;
-  animation: mistEdgeOpenBackward 0.86s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: mistEdgeOpenBackward 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .mist-transition--closing .mist-transition__backdrop {
-  animation: mistBackdropClose 0.78s ease forwards;
+  animation: mistBackdropClose 0.28s ease forwards;
 }
 
 .mist-transition--opening .mist-transition__backdrop {
-  animation: mistBackdropOpen 0.86s ease forwards;
+  animation: mistBackdropOpen 0.32s ease forwards;
   opacity: 1;
 }
 
 .mist-transition--closing .mist-transition__fog--1 {
-  animation: mistFogClose 0.82s ease forwards;
+  animation: mistFogClose 0.28s ease forwards;
 }
 
 .mist-transition--closing .mist-transition__fog--2 {
@@ -221,7 +221,7 @@
 .mist-transition--opening .mist-transition__fog--1,
 .mist-transition--opening .mist-transition__fog--2,
 .mist-transition--opening .mist-transition__fog--3 {
-  animation: mistFogOpen 0.86s ease forwards;
+  animation: mistFogOpen 0.32s ease forwards;
   opacity: 1;
 }
 
@@ -250,18 +250,18 @@
 .mist-transition--opening .mist-transition__wisp--3,
 .mist-transition--opening .mist-transition__wisp--4,
 .mist-transition--opening .mist-transition__wisp--5 {
-  animation: mistWispOpen 0.86s ease forwards;
+  animation: mistWispOpen 0.32s ease forwards;
   opacity: 0.85;
 }
 
 .mist-transition--closing .mist-transition__grain,
 .mist-transition--closing .mist-transition__vignette {
-  animation: mistGrainClose 0.78s ease forwards;
+  animation: mistGrainClose 0.28s ease forwards;
 }
 
 .mist-transition--opening .mist-transition__grain,
 .mist-transition--opening .mist-transition__vignette {
-  animation: mistGrainOpen 0.86s ease forwards;
+  animation: mistGrainOpen 0.32s ease forwards;
   opacity: 0.35;
 }
 

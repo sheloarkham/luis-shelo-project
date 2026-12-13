@@ -68,8 +68,8 @@
   border-radius: 12px;
   border: 1px solid rgba(140, 184, 255, 0.18);
   background: rgba(8, 16, 32, 0.42);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
   transition: border-color 0.25s ease, transform 0.25s ease;
 }

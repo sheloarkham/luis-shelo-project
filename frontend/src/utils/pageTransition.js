@@ -1,7 +1,7 @@
 export const YENI_ROUTE = '/yeni'
 
-export const MIST_CLOSE_MS = 780
-export const MIST_OPEN_MS = 860
+export const MIST_CLOSE_MS = 280
+export const MIST_OPEN_MS = 320
 
 export const PAGE_TRANSITION = {
   NONE: 'none',

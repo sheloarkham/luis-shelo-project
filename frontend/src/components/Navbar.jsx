@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import AppBar from '@mui/material/AppBar'
 import Toolbar from '@mui/material/Toolbar'
 import Button from '@mui/material/Button'
@@ -39,8 +39,9 @@ const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [ocioExpanded, setOcioExpanded] = useState(false)
   const [visible, setVisible] = useState(true)
-  const [lastScrollY, setLastScrollY] = useState(0)
-  const [scrollTimeout, setScrollTimeout] = useState(null)
+  const visibleRef = useRef(true)
+  const lastScrollYRef = useRef(0)
+  const scrollTimeoutRef = useRef(null)
   const open = Boolean(anchorEl)
   const location = useLocation()
   const navigate = useNavigate()
@@ -64,44 +65,44 @@ const Navbar = () => {
   }
 
   useEffect(() => {
+    const setNavbarVisible = (next) => {
+      if (visibleRef.current === next) return
+      visibleRef.current = next
+      setVisible(next)
+    }
+
     const handleScroll = () => {
       const currentScrollY = window.scrollY
+      const lastScrollY = lastScrollYRef.current
 
-      // Mostrar navbar al hacer scroll hacia arriba
       if (currentScrollY < lastScrollY) {
-        setVisible(true)
-      }
-      // Ocultar navbar al hacer scroll hacia abajo (después de 100px)
-      else if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        setVisible(false)
+        setNavbarVisible(true)
+      } else if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        setNavbarVisible(false)
       }
 
-      setLastScrollY(currentScrollY)
+      lastScrollYRef.current = currentScrollY
 
-      // Limpiar timeout anterior
-      if (scrollTimeout) {
-        clearTimeout(scrollTimeout)
+      if (scrollTimeoutRef.current) {
+        clearTimeout(scrollTimeoutRef.current)
       }
 
-      // Ocultar navbar después de 2 segundos sin actividad
-      const timeout = setTimeout(() => {
+      scrollTimeoutRef.current = setTimeout(() => {
         if (window.scrollY > 100) {
-          setVisible(false)
+          setNavbarVisible(false)
         }
       }, 2000)
-
-      setScrollTimeout(timeout)
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
 
     return () => {
       window.removeEventListener('scroll', handleScroll)
-      if (scrollTimeout) {
-        clearTimeout(scrollTimeout)
+      if (scrollTimeoutRef.current) {
+        clearTimeout(scrollTimeoutRef.current)
       }
     }
-  }, [lastScrollY, scrollTimeout])
+  }, [])
 
   const handleClick = (event) => {
     setAnchorEl(event.currentTarget)

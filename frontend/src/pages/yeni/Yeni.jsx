@@ -47,7 +47,7 @@ const Yeni = () => {
                       borderRadius: 4,
                       px: 3,
                       py: 2,
-                      backdropFilter: 'blur(10px)',
+                      backdropFilter: 'blur(6px)',
                       boxShadow: '0 4px 16px rgba(255, 107, 157, 0.3)',
                       transition: 'all 0.3s ease',
                       '&:hover': {

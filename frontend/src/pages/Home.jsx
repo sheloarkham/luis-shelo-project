@@ -1,5 +1,5 @@
-import { useState, useEffect, useLayoutEffect } from 'react'
-import { Box, CircularProgress, Alert } from '@mui/material'
+import { useState } from 'react'
+import { Box, CircularProgress } from '@mui/material'
 import HomeForestIntro from '../components/HomeForestIntro'
 import CustomizeToggle from '../components/CustomizeToggle'
 import PageHeader from '../components/PageHeader'
@@ -60,113 +60,73 @@ const StatCard = ({ title, stats, color }) => {
   )
 }
 
+const INTRO_SEEN_KEY = 'lsr-home-intro-seen'
+
+const emptyStats = { total: 0, completados: 0, viendo: 0, pendientes: 0, porcentajeProgreso: 0 }
+
+function hasSeenHomeIntro() {
+  try {
+    return sessionStorage.getItem(INTRO_SEEN_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+function markHomeIntroSeen() {
+  try {
+    sessionStorage.setItem(INTRO_SEEN_KEY, '1')
+  } catch {
+    // Si el navegador bloquea sessionStorage, el saludo se vuelve a mostrar.
+  }
+}
+
+function calculateLocalStats(storageKey, completedStatus, inProgressStatus) {
+  try {
+    const saved = localStorage.getItem(storageKey)
+    if (!saved) return emptyStats
+
+    const items = JSON.parse(saved)
+    const total = items.length
+    const completados = items.filter((item) => item.Estado === completedStatus).length
+    const inProgress = items.filter((item) => item.Estado === inProgressStatus).length
+    const pendientes = items.filter((item) => item.Estado === 'Pendiente').length
+    const porcentajeProgreso = total > 0 ? Math.round(((completados + inProgress) / total) * 100) : 0
+
+    return {
+      total,
+      completados,
+      [inProgressStatus.toLowerCase()]: inProgress,
+      pendientes,
+      porcentajeProgreso,
+    }
+  } catch (err) {
+    console.error(`Error calculating stats for ${storageKey}:`, err)
+    return emptyStats
+  }
+}
+
+function readHomeStats() {
+  return {
+    series: calculateLocalStats('series-list', 'Completado', 'Viendo'),
+    anime: calculateLocalStats('anime-list', 'Completado', 'Viendo'),
+    games: calculateLocalStats('games-list', 'Completado', 'Jugando'),
+    books: calculateLocalStats('books-list', 'Leido', 'Leyendo'),
+  }
+}
+
 const Home = () => {
   const isDesktop = useIsDesktop()
-  const [showIntro, setShowIntro] = useState(() => isDesktop)
-  const [introComplete, setIntroComplete] = useState(() => !isDesktop)
-  const [stats, setStats] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState(null)
-
-  useLayoutEffect(() => {
-    if (!isDesktop) {
-      setShowIntro(false)
-      setIntroComplete(true)
-      return
-    }
-
-    setShowIntro(true)
-    setIntroComplete(false)
-  }, [isDesktop])
-
-  useEffect(() => {
-    loadStats()
-  }, [])
+  const [showIntro, setShowIntro] = useState(() => isDesktop && !hasSeenHomeIntro())
+  const [stats] = useState(readHomeStats)
 
   useLockBodyScroll()
 
-  const calculateLocalStats = (storageKey, completedStatus, inProgressStatus) => {
-    try {
-      const saved = localStorage.getItem(storageKey)
-      if (!saved) return { total: 0, completados: 0, viendo: 0, pendientes: 0, porcentajeProgreso: 0 }
-
-      const items = JSON.parse(saved)
-      const total = items.length
-      const completados = items.filter(item => item.Estado === completedStatus).length
-      const inProgress = items.filter(item => item.Estado === inProgressStatus).length
-      const pendientes = items.filter(item => item.Estado === 'Pendiente').length
-      const porcentajeProgreso = total > 0 ? Math.round(((completados + inProgress) / total) * 100) : 0
-
-      return {
-        total,
-        completados,
-        [inProgressStatus.toLowerCase()]: inProgress,
-        pendientes,
-        porcentajeProgreso
-      }
-    } catch (err) {
-      console.error(`Error calculating stats for ${storageKey}:`, err)
-      return { total: 0, completados: 0, viendo: 0, pendientes: 0, porcentajeProgreso: 0 }
-    }
-  }
-
-  const loadStats = async () => {
-    try {
-      setLoading(true)
-      setError(null)
-
-      const seriesStats = calculateLocalStats('series-list', 'Completado', 'Viendo')
-      const animeStats = calculateLocalStats('anime-list', 'Completado', 'Viendo')
-      const gamesStats = calculateLocalStats('games-list', 'Completado', 'Jugando')
-      const booksStats = calculateLocalStats('books-list', 'Leido', 'Leyendo')
-
-      setStats({
-        series: seriesStats,
-        anime: animeStats,
-        games: gamesStats,
-        books: booksStats
-      })
-    } catch (err) {
-      setError('Error al cargar estadísticas')
-      console.error(err)
-    } finally {
-      setLoading(false)
-    }
-  }
-
   const handleIntroComplete = () => {
+    markHomeIntroSeen()
     setShowIntro(false)
-    setIntroComplete(true)
   }
 
   const renderMainContent = () => {
-    if (loading) {
-      return (
-        <Box
-          className="home-page__content"
-          sx={{
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            flex: 1,
-            bgcolor: 'transparent',
-          }}
-        >
-          <CircularProgress sx={{ color: '#8ecae6' }} size={60} thickness={2} />
-        </Box>
-      )
-    }
-
-    if (error) {
-      return (
-        <Box className="home-page__content" sx={{ p: 3 }}>
-          <Alert severity="error" sx={{ mb: 2 }}>
-            {error}
-          </Alert>
-        </Box>
-      )
-    }
-
     const allStats = [stats?.series, stats?.anime, stats?.games, stats?.books].filter(Boolean)
     const avgProgress = allStats.length
       ? Math.round(allStats.reduce((sum, s) => sum + (s.porcentajeProgreso || 0), 0) / allStats.length)
@@ -218,7 +178,7 @@ const Home = () => {
     <div className="home-page" style={{ flex: 1, minHeight: 0 }}>
       <CustomizeToggle />
       <Box
-        className={`home-page__stage${introComplete ? ' home-page__stage--visible' : ''}`}
+        className="home-page__stage home-page__stage--visible"
         sx={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}
       >
         {renderMainContent()}

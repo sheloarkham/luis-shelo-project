@@ -131,7 +131,7 @@ const GradeCalculator = () => {
               background: 'rgba(8, 16, 32, 0.55)',
               border: '1px solid rgba(80, 150, 255, 0.22)',
               borderRadius: 2,
-              backdropFilter: 'blur(12px)',
+              backdropFilter: 'blur(6px)',
               boxShadow: 'none',
             }}>
               <CardContent sx={{ p: 2.5 }}>

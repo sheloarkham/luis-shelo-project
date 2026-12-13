@@ -84,6 +84,8 @@ export default function OcioMediaCard({ item, index, config, onMenuOpen }) {
               component="img"
               image={item.image}
               alt={item.title}
+              loading="lazy"
+              decoding="async"
               sx={{
                 maxWidth: '68%',
                 maxHeight: '70%',
@@ -94,7 +96,14 @@ export default function OcioMediaCard({ item, index, config, onMenuOpen }) {
             />
           </Box>
         ) : (
-          <CardMedia component="img" image={item.image} alt={item.title} sx={ocioCardMediaSx} />
+          <CardMedia
+            component="img"
+            image={item.image}
+            alt={item.title}
+            loading="lazy"
+            decoding="async"
+            sx={ocioCardMediaSx}
+          />
         )}
 
         <IconButton size="small" onClick={(e) => onMenuOpen(e, item.title)} sx={menuSx}>

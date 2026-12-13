@@ -15,24 +15,6 @@ type ThemeCustomization = {
 
 const GLOW_RADIUS = 96
 
-const drawGlow = (
-  context: CanvasRenderingContext2D,
-  x: number,
-  y: number,
-  theme: CursorGlow,
-): void => {
-  const gradient = context.createRadialGradient(x, y, 0, x, y, GLOW_RADIUS)
-  gradient.addColorStop(0, theme.glowInner)
-  gradient.addColorStop(0.55, theme.glowMid)
-  gradient.addColorStop(1, 'rgba(0, 0, 0, 0)')
-
-  context.clearRect(0, 0, context.canvas.width, context.canvas.height)
-  context.fillStyle = gradient
-  context.beginPath()
-  context.arc(x, y, GLOW_RADIUS, 0, Math.PI * 2)
-  context.fill()
-}
-
 const resolveGlow = (isYeniPage: boolean, themeId: string): CursorGlow => {
   const theme = isYeniPage ? CURSOR_THEMES.pink : getCursorTheme(themeId)
   return {
@@ -45,49 +27,61 @@ const LightCursor = () => {
   const { pathname } = useLocation()
   const isYeniPage = pathname === '/yeni'
   const { cursorThemeRef } = useThemeCustomization() as ThemeCustomization
-  const canvasRef = useRef<HTMLCanvasElement | null>(null)
+  const glowRef = useRef<HTMLDivElement | null>(null)
   const isYeniRef = useRef(isYeniPage)
 
   isYeniRef.current = isYeniPage
 
   useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
+    const glow = glowRef.current
+    if (!glow) return
 
-    const context = canvas.getContext('2d')
-    if (!context) return
+    let frame = 0
+    let x = 0
+    let y = 0
+    let lastColors = ''
 
-    const resizeCanvas = () => {
-      canvas.width = window.innerWidth
-      canvas.height = window.innerHeight
+    const paint = () => {
+      frame = 0
+      glow.style.transform = `translate3d(${x - GLOW_RADIUS}px, ${y - GLOW_RADIUS}px, 0)`
+
+      const theme = resolveGlow(isYeniRef.current, cursorThemeRef.current)
+      const colors = `${theme.glowInner}|${theme.glowMid}`
+      if (colors !== lastColors) {
+        lastColors = colors
+        glow.style.background = `radial-gradient(circle, ${theme.glowInner} 0%, ${theme.glowMid} 55%, transparent 72%)`
+      }
+
+      glow.style.opacity = '1'
     }
 
     const onPointerMove = (event: PointerEvent) => {
-      drawGlow(
-        context,
-        event.clientX,
-        event.clientY,
-        resolveGlow(isYeniRef.current, cursorThemeRef.current),
-      )
+      x = event.clientX
+      y = event.clientY
+      if (frame === 0) {
+        frame = window.requestAnimationFrame(paint)
+      }
     }
 
     const onPointerLeave = () => {
-      context.clearRect(0, 0, canvas.width, canvas.height)
+      if (frame !== 0) {
+        window.cancelAnimationFrame(frame)
+        frame = 0
+      }
+      glow.style.opacity = '0'
     }
 
-    resizeCanvas()
-    window.addEventListener('resize', resizeCanvas)
     window.addEventListener('pointermove', onPointerMove)
     window.addEventListener('pointerleave', onPointerLeave)
 
     return () => {
-      window.removeEventListener('resize', resizeCanvas)
+      if (frame !== 0) window.cancelAnimationFrame(frame)
       window.removeEventListener('pointermove', onPointerMove)
       window.removeEventListener('pointerleave', onPointerLeave)
     }
   }, [cursorThemeRef])
 
-  return <canvas ref={canvasRef} className="light-cursor" aria-hidden="true" />
+  return <div ref={glowRef} className="light-cursor" aria-hidden="true" />
 }
 
 export default LightCursor

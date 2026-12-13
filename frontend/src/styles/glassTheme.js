@@ -68,9 +68,9 @@ export const glassSearchFieldSx = {
 
     borderRadius: '12px',
 
-    backdropFilter: 'blur(10px)',
+    backdropFilter: 'blur(6px)',
 
-    WebkitBackdropFilter: 'blur(10px)',
+    WebkitBackdropFilter: 'blur(6px)',
 
     '& fieldset': { borderColor: 'rgba(150, 160, 180, 0.22)' },
 

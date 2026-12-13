@@ -1,6 +1,6 @@
 // Service Worker para PWA - Funcionalidad Offline
-const CACHE_NAME = 'luis-shelo-app-v6';
-const RUNTIME_CACHE = 'luis-shelo-runtime-v6';
+const CACHE_NAME = 'luis-shelo-app-v7';
+const RUNTIME_CACHE = 'luis-shelo-runtime-v7';
 
 // Solo recursos estáticos que existen y no cambian de hash entre deploys
 const PRECACHE_URLS = ['/manifest.json'];
@@ -21,6 +21,26 @@ const networkFirst = (request) =>
       return response;
     })
     .catch(() => caches.match(request));
+
+const isImageRequest = (url) => /\.(png|jpe?g|gif|webp|svg|avif)(\?|$)/i.test(url);
+const isHashedAsset = (url) => /\/assets\/.+\.(js|css|woff2?)(\?|$)/i.test(url);
+
+// Devuelve la copia guardada al instante y refresca la caché en segundo plano.
+const staleWhileRevalidate = (request) =>
+  caches.open(RUNTIME_CACHE).then((cache) =>
+    cache.match(request).then((cached) => {
+      const refresh = fetch(request)
+        .then((response) => {
+          if (response && response.status === 200 && response.type === 'basic') {
+            cache.put(request, response.clone());
+          }
+          return response;
+        })
+        .catch(() => cached);
+
+      return cached || refresh;
+    })
+  );
 
 // Instalación: cachea solo lo esencial (sin bloquear si falta algún archivo)
 self.addEventListener('install', (event) => {
@@ -57,71 +77,20 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Estrategia: Network First para HTML/JS/CSS; Cache First para imágenes
+// HTML siempre desde la red. Imágenes y assets con hash, desde caché.
 self.addEventListener('fetch', (event) => {
-  // Solo cachear GET requests
   if (event.request.method !== 'GET') return;
-
-  // Ignorar requests de chrome-extension y otros protocolos
   if (!event.request.url.startsWith('http')) return;
 
   const url = event.request.url;
-  const isAppResource =
-    isNavigationRequest(event.request) ||
-    url.includes('.js') ||
-    url.includes('.css') ||
-    url.includes('.html');
 
-  // Network First para navegación y assets versionados (evita pantalla blanca tras deploy)
-  if (isAppResource) {
+  if (isNavigationRequest(event.request) || url.includes('.html')) {
     event.respondWith(networkFirst(event.request));
     return;
-  } else {
-    // Imágenes: Network First para evitar servir HTML cacheado como imagen
-    const isImage = /\.(png|jpe?g|gif|webp|svg)(\?|$)/i.test(url);
+  }
 
-    if (isImage) {
-      event.respondWith(
-        fetch(event.request)
-          .then((response) => {
-            if (response && response.status === 200 && response.headers.get('content-type')?.startsWith('image/')) {
-              const responseToCache = response.clone();
-              caches.open(RUNTIME_CACHE).then((cache) => {
-                cache.put(event.request, responseToCache);
-              });
-            }
-            return response;
-          })
-          .catch(() => caches.match(event.request))
-      );
-      return;
-    }
-
-    // Cache First para otros recursos estáticos
-    event.respondWith(
-      caches.match(event.request)
-        .then((cachedResponse) => {
-          if (cachedResponse) {
-            return cachedResponse;
-          }
-          return fetch(event.request)
-            .then((response) => {
-              if (!response || response.status !== 200 || response.type === 'error') {
-                return response;
-              }
-              const responseToCache = response.clone();
-              caches.open(RUNTIME_CACHE).then((cache) => {
-                if (shouldCache(event.request.url)) {
-                  cache.put(event.request, responseToCache);
-                }
-              });
-              return response;
-            })
-            .catch((error) => {
-              return caches.match(event.request);
-            });
-        })
-    );
+  if (isImageRequest(url) || isHashedAsset(url) || shouldCache(url)) {
+    event.respondWith(staleWhileRevalidate(event.request));
   }
 });
 

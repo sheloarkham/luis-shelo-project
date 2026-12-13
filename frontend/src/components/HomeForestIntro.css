@@ -6,13 +6,13 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  cursor: pointer;
+  pointer-events: none;
   animation: homeIntroFadeIn 0.8s ease forwards;
   background: transparent;
 }
 
 .home-forest-intro--exit {
-  animation: homeIntroFadeOut 0.9s ease forwards;
+  animation: homeIntroFadeOut 0.32s ease forwards;
   pointer-events: none;
 }
 
@@ -29,6 +29,8 @@
   z-index: 1;
   text-align: center;
   padding: 2rem;
+  pointer-events: auto;
+  cursor: pointer;
   animation: homeIntroTitleIn 1.2s ease 0.25s both;
 }
 
