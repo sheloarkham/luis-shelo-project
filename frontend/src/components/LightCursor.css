@@ -3,25 +3,11 @@
   inset: 0;
   z-index: 9997;
   pointer-events: none;
-  mix-blend-mode: normal;
-}
-
-.light-cursor--heart {
-  mix-blend-mode: normal;
-}
-
-body.light-cursor-active,
-body.light-cursor-active * {
-  cursor: none !important;
+  mix-blend-mode: screen;
 }
 
 @media (max-width: 768px) {
   .light-cursor {
     display: none;
-  }
-
-  body.light-cursor-active,
-  body.light-cursor-active * {
-    cursor: auto !important;
   }
 }
