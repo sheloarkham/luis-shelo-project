@@ -1,6 +1,6 @@
 // Service Worker para PWA - Funcionalidad Offline
-const CACHE_NAME = 'luis-shelo-app-v5';
-const RUNTIME_CACHE = 'luis-shelo-runtime-v5';
+const CACHE_NAME = 'luis-shelo-app-v6';
+const RUNTIME_CACHE = 'luis-shelo-runtime-v6';
 
 // Solo recursos estáticos que existen y no cambian de hash entre deploys
 const PRECACHE_URLS = ['/manifest.json'];
