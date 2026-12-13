@@ -3,8 +3,6 @@ const exercise = (id, name, howTo, purpose) => ({
   name,
   howTo,
   purpose,
-  executionImage: `/images/gym/exercises/${id}-ejecucion.png`,
-  muscleImage: `/images/gym/exercises/${id}-musculo.png`,
 })
 
 export const GYM_MUSCLE_GUIDE = [

@@ -12,5 +12,5 @@
     "isolatedModules": true,
     "types": ["vite/client"]
   },
-  "include": ["src/components/LightCursor.tsx"]
+  "include": ["src/components/LightCursor.tsx", "src/data/gymPlan.ts"]
 }

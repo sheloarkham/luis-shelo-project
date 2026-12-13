@@ -13,9 +13,10 @@
   font-size: 0.85rem;
 }
 
-.gym-weight-input--alt {
+.gym-weight-input--wide {
   flex: 1 1 100%;
   max-width: none;
+  width: 100%;
 }
 
 .gym-weight-input:focus {
@@ -67,6 +68,10 @@
   transform: translateY(-4px);
   border-color: rgba(140, 200, 230, 0.32);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+.gym-day-card--editing:hover {
+  transform: none;
 }
 
 .gym-day-number {
@@ -180,8 +185,120 @@
   font-style: italic;
 }
 
+.gym-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.gym-empty {
+  margin: 0;
+  color: var(--color-page-text);
+  opacity: 0.75;
+}
+
+.gym-day-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.gym-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-page-text);
+  opacity: 0.8;
+}
+
+.gym-image-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.gym-image-clear {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.gym-image-clear--active {
+  text-decoration: underline;
+}
+
+.gym-image-option {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid rgba(140, 184, 255, 0.2);
+  background: rgba(0, 10, 30, 0.35);
+  color: var(--color-page-text);
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+
+.gym-image-option img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.gym-image-option--active {
+  border-color: rgba(140, 200, 230, 0.85);
+  box-shadow: 0 0 0 1px rgba(140, 200, 230, 0.45);
+}
+
+.gym-exercise-edit {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 88px auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.gym-exercise-muscle {
+  color: var(--color-page-text);
+  opacity: 0.65;
+  font-size: 0.82rem;
+}
+
+.gym-day-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.gym-text-btn {
+  padding: 0;
+  border: none;
+  background: none;
+  color: #bae6fd;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.gym-text-btn--danger {
+  color: #fca5a5;
+}
+
 @media (max-width: 768px) {
   .gym-days-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gym-image-picker,
+  .gym-exercise-edit {
     grid-template-columns: 1fr;
   }
 }
