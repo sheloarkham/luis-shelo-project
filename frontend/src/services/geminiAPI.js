@@ -15,6 +15,7 @@ class GeminiAPI {
 
   // Verificar si hay API key configurada
   hasApiKey() {
+    this.apiKey = localStorage.getItem('gemini_api_key') || '';
     return this.apiKey.length > 0;
   }
 

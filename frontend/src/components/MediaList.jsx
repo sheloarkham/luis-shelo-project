@@ -8,6 +8,7 @@ import { isOcioCompletedStatus } from '../utils/ocioStatus'
 import ScrollReveal from './ScrollReveal'
 import OcioMediaCard from './OcioMediaCard'
 import OcioItemForm from './OcioItemForm'
+import OcioDetailModal from './OcioDetailModal'
 
 export default function MediaList({
   searchTerm = '',
@@ -21,6 +22,8 @@ export default function MediaList({
   const [anchorEl, setAnchorEl] = useState(null)
   const [selectedTitle, setSelectedTitle] = useState(null)
   const [editor, setEditor] = useState(null)
+  const [detail, setDetail] = useState(null)
+  const [showCompleted, setShowCompleted] = useState(false)
 
   const normalizedSearch = searchTerm.toLowerCase()
 
@@ -77,8 +80,22 @@ export default function MediaList({
       config={config}
       onMenuOpen={handleMenuOpen}
       onEdit={() => openEditor(item)}
+      onOpen={() => setDetail(item)}
     />
   )
+
+  const renderCompletedToggle = () => {
+    if (completedItems.length === 0) return null
+
+    return (
+      <Box sx={{ mt: 2 }}>
+        <button type="button" className="ocio-add-btn" onClick={() => setShowCompleted((open) => !open)}>
+          {showCompleted ? 'Ocultar' : 'Ver'} completados ({completedItems.length})
+        </button>
+        {showCompleted && <Box sx={ocioCardsGridSx}>{completedItems.map(renderCard)}</Box>}
+      </Box>
+    )
+  }
 
   const renderAllCompletedMessage = () => {
     if (activeItems.length > 0 || completedItems.length === 0) return null
@@ -119,6 +136,7 @@ export default function MediaList({
         )
       })}
       {renderAllCompletedMessage()}
+      {renderCompletedToggle()}
     </Box>
   )
 
@@ -144,6 +162,7 @@ export default function MediaList({
         <Box>
           {activeItems.length > 0 && <Box sx={ocioCardsGridSx}>{activeItems.map(renderCard)}</Box>}
           {renderAllCompletedMessage()}
+          {renderCompletedToggle()}
         </Box>
       ) : (
         renderGroupedSections()
@@ -173,6 +192,15 @@ export default function MediaList({
           item={editor.item}
           onCancel={() => setEditor(null)}
           onSave={handleSave}
+        />
+      )}
+
+      {detail && (
+        <OcioDetailModal
+          key={detail.title}
+          item={detail}
+          kind={config.catalog}
+          onClose={() => setDetail(null)}
         />
       )}
     </Box>

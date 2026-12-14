@@ -1,5 +1,6 @@
 export const seriesListConfig = {
   sectionId: 'series',
+  catalog: 'series',
   title: 'Series',
   titleSx: { color: '#FFD700', fontWeight: 'bold', mb: 4, textAlign: 'center' },
   emptyLabel: 'series',
@@ -64,6 +65,7 @@ export const seriesListConfig = {
 
 export const gamesListConfig = {
   sectionId: 'games',
+  catalog: 'games',
   title: 'Videojuegos',
   titleSx: { mb: 3, color: 'white', textShadow: '2px 2px 4px rgba(0,0,0,0.8)' },
   emptyLabel: 'juegos',
@@ -117,6 +119,7 @@ export const gamesListConfig = {
 
 export const booksListConfig = {
   sectionId: 'books',
+  catalog: 'books',
   title: 'Libros',
   titleSx: { mb: 3, color: 'white', textShadow: '2px 2px 4px rgba(0,0,0,0.8)' },
   emptyLabel: 'libros',
@@ -169,6 +172,7 @@ export const booksListConfig = {
 
 export const animeListConfig = {
   sectionId: null,
+  catalog: 'anime',
   title: 'Anime',
   titleSx: { mb: 3, fontWeight: 'bold', color: '#ff6b6b' },
   emptyLabel: 'animes',

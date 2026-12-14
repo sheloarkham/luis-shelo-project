@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { OCIO_LIST_UPDATED_EVENT } from '../components/OcioCompletedArchive'
+import { OCIO_LIST_UPDATED_EVENT } from '../utils/ocioEvents'
 
 export { isOcioCompletedStatus } from '../utils/ocioStatus'
 

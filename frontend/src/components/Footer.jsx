@@ -19,9 +19,6 @@ const Footer = () => {
         <Typography variant="body1" align="center">
           Luis & Shelo Project © {new Date().getFullYear()}
         </Typography>
-        <Typography variant="body2" align="center" sx={{ mt: 1 }}>
-          Hecho con ❤️ usando React + Material-UI
-        </Typography>
       </Container>
     </Box>
   )

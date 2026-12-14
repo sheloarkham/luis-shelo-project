@@ -58,7 +58,7 @@ function CardPicture({ src, alt, sx }) {
   )
 }
 
-export default function OcioMediaCard({ item, index, config, onMenuOpen, onEdit }) {
+export default function OcioMediaCard({ item, index, config, onMenuOpen, onEdit, onOpen }) {
   const { cardStyle, getCardBackground, getChipSx, getMetaLines, getCardExtraSx, titleColor, menuButtonColor } =
     config
 
@@ -86,8 +86,10 @@ export default function OcioMediaCard({ item, index, config, onMenuOpen, onEdit 
       className="scroll-reveal--fill"
     >
       <Card
+        onClick={onOpen}
         sx={ocioCardSx({
           background: cardBackground,
+          cursor: 'pointer',
           ...extraSx,
         })}
       >
@@ -123,12 +125,22 @@ export default function OcioMediaCard({ item, index, config, onMenuOpen, onEdit 
         <button
           type="button"
           className={item.image ? 'ocio-card-image-btn' : 'ocio-card-image-empty'}
-          onClick={onEdit}
+          onClick={(event) => {
+            event.stopPropagation()
+            onEdit()
+          }}
         >
           {item.image ? 'Imagen' : 'Agregar imagen'}
         </button>
 
-        <IconButton size="small" onClick={(e) => onMenuOpen(e, item.title)} sx={menuSx}>
+        <IconButton
+          size="small"
+          onClick={(event) => {
+            event.stopPropagation()
+            onMenuOpen(event, item.title)
+          }}
+          sx={menuSx}
+        >
           <MoreVertIcon sx={{ fontSize: 18 }} />
         </IconButton>
 

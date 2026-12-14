@@ -9,7 +9,7 @@ import {
   ocioCardMetaSx,
 } from '../styles/ocioCardStyles'
 
-import { OCIO_LIST_UPDATED_EVENT } from './OcioCompletedArchive'
+import { OCIO_LIST_UPDATED_EVENT } from '../utils/ocioEvents'
 import ScrollReveal from './ScrollReveal'
 import { scrollRevealStagger } from '../utils/scrollRevealStagger'
 
