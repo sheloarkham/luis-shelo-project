@@ -10,6 +10,8 @@ export const ocioCardSx = (extra = {}) => ({
   position: 'relative',
   height: OCIO_CARD_HEIGHT,
   overflow: 'hidden',
+  borderRadius: '6px',
+  border: '1px solid rgba(212, 180, 131, 0.28)',
   transition: 'transform 0.25s ease, box-shadow 0.25s ease',
   ...extra,
 })

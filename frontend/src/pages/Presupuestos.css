@@ -25,7 +25,7 @@
 .presupuestos-section-title {
   position: relative;
   margin: 0 0 16px !important;
-  color: rgba(210, 228, 255, 0.9) !important;
+  color: rgba(232, 220, 196, 0.92) !important;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   font-weight: 400 !important;
@@ -40,9 +40,9 @@
 }
 
 .presupuestos-submit {
-  background: rgba(8, 20, 36, 0.55) !important;
-  border: 1px solid rgba(140, 200, 230, 0.22) !important;
-  color: #e8f4ff !important;
+  background: rgba(16, 14, 12, 0.72) !important;
+  border: 1px solid rgba(212, 180, 131, 0.28) !important;
+  color: #f3efe6 !important;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding-top: 11px !important;
@@ -51,13 +51,13 @@
 }
 
 .presupuestos-submit:hover {
-  background: rgba(20, 50, 80, 0.55) !important;
-  border-color: rgba(140, 220, 240, 0.45) !important;
+  background: rgba(42, 34, 22, 0.72) !important;
+  border-color: rgba(232, 208, 160, 0.55) !important;
 }
 
 .presupuestos-empty {
   position: relative;
-  color: rgba(190, 210, 225, 0.72);
+  color: rgba(206, 198, 184, 0.75);
   text-align: center;
   padding: 20px 12px;
   letter-spacing: 0.05em;
@@ -86,9 +86,9 @@
   align-items: center;
   padding: 8px 14px;
   border-radius: 8px;
-  background: rgba(8, 20, 36, 0.55);
-  border: 1px solid rgba(140, 200, 230, 0.16);
-  color: #e8f4ff;
+  background: rgba(16, 14, 12, 0.72);
+  border: 1px solid rgba(212, 180, 131, 0.22);
+  color: #f3efe6;
   font-size: 0.9rem;
   line-height: 1.2;
 }
@@ -100,13 +100,13 @@
 
 .presupuestos-pill--amount {
   font-weight: 600;
-  color: #8ecae6;
+  color: #d4b483;
   white-space: nowrap;
 }
 
 .presupuestos-delete {
   color: rgba(255, 190, 190, 0.8) !important;
-  background: rgba(8, 20, 36, 0.55) !important;
+  background: rgba(16, 14, 12, 0.72) !important;
   border: 1px solid rgba(255, 120, 120, 0.22) !important;
 }
 
@@ -128,15 +128,15 @@
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-size: 0.8rem;
-  color: rgba(160, 200, 220, 0.72);
+  color: rgba(196, 176, 140, 0.78);
 }
 
 .presupuestos-pill--total-amount {
   font-size: 1.05rem;
   font-weight: 600;
-  color: #90e0ef;
-  border-color: rgba(140, 200, 230, 0.32);
-  background: rgba(8, 20, 36, 0.65);
+  color: #e6d3a8;
+  border-color: rgba(212, 180, 131, 0.4);
+  background: rgba(16, 14, 12, 0.8);
 }
 
 @media (max-width: 768px) {

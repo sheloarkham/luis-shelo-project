@@ -1,15 +1,15 @@
 :root {
   --color-navbar-bg: transparent;
-  --color-navbar-text: #e8eaef;
+  --color-navbar-text: #e8e2d6;
   --color-page-bg: transparent;
-  --color-page-text: #e8eaef;
-  --color-accent: #b8c4d8;
-  --color-accent-soft: rgba(184, 196, 216, 0.82);
-  --color-surface: rgba(8, 14, 28, 0.28);
-  --color-surface-strong: rgba(6, 12, 24, 0.4);
-  --color-border: rgba(255, 255, 255, 0.12);
-  --color-border-hover: rgba(255, 255, 255, 0.22);
-  --color-muted: rgba(200, 205, 215, 0.72);
+  --color-page-text: #e8e2d6;
+  --color-accent: #d4b483;
+  --color-accent-soft: rgba(212, 180, 131, 0.82);
+  --color-surface: rgba(12, 11, 10, 0.5);
+  --color-surface-strong: rgba(10, 9, 8, 0.72);
+  --color-border: rgba(212, 180, 131, 0.22);
+  --color-border-hover: rgba(232, 208, 160, 0.45);
+  --color-muted: rgba(206, 198, 184, 0.74);
   --page-top-padding: 84px;
   --page-top-padding-mobile: 76px;
   --page-header-gap: 1.5rem;

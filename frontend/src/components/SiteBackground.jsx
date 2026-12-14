@@ -33,7 +33,7 @@ const SiteBackground = () => {
   }, [isYeniPage, pinkBlendRef])
 
   return (
-    <div className="site-background" aria-hidden="true">
+    <div className={isYeniPage ? 'site-background' : 'site-background site-background--night'} aria-hidden="true">
       <img
         key={background.id}
         className="site-background__image"

@@ -22,6 +22,12 @@
   background: rgba(0, 0, 0, 0.26);
 }
 
+.site-background--night .site-background__dim {
+  background:
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.78) 76%),
+    linear-gradient(180deg, rgba(14, 11, 8, 0.5), rgba(0, 0, 0, 0.62));
+}
+
 .site-background__yeni {
   position: absolute;
   inset: 0;

@@ -101,7 +101,7 @@ export default function MediaList({
     if (activeItems.length > 0 || completedItems.length === 0) return null
     return (
       <ScrollReveal>
-        <Typography variant="h5" sx={{ color: '#FFD700', textAlign: 'center', py: 3, fontWeight: 'bold' }}>
+        <Typography variant="h5" sx={{ color: '#d4b483', textAlign: 'center', py: 3, fontWeight: 'bold' }}>
           {config.allCompletedMessage}
         </Typography>
       </ScrollReveal>

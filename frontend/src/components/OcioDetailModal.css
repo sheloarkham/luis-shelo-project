@@ -1,23 +1,25 @@
 .ocio-detail__backdrop {
   position: fixed;
   inset: 0;
-  z-index: 1700;
+  z-index: 2000;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-  padding: 5vh 1rem 2rem;
-  background: rgba(0, 0, 0, 0.72);
-  overflow: auto;
+  padding: 1.25rem;
+  background: rgba(0, 0, 0, 0.68);
 }
 
 .ocio-detail {
   position: relative;
-  width: min(860px, 100%);
+  width: min(920px, 100%);
+  max-height: min(86dvh, 840px);
+  overflow: auto;
   padding: 1.2rem;
-  border-radius: 16px;
-  border: 1px solid rgba(140, 184, 255, 0.22);
-  background: rgba(8, 14, 28, 0.97);
-  color: #e8eaef;
+  border-radius: 6px;
+  border: 1px solid rgba(212, 180, 131, 0.42);
+  background: linear-gradient(180deg, rgba(28, 24, 20, 0.98), rgba(8, 8, 10, 0.98));
+  color: #e8e2d6;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
 }
 
 .ocio-detail__close {
@@ -66,7 +68,7 @@
   font-size: 0.85rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #8ecae6;
+  color: #d4b483;
 }
 
 .ocio-detail__meta,
@@ -92,9 +94,13 @@
   font-size: 0.95rem;
 }
 
-.ocio-detail__error,
+.ocio-detail__error {
+  color: #e7b4b4;
+  font-size: 0.85rem;
+}
+
 .ocio-detail__key p {
-  color: #fca5a5;
+  color: rgba(232, 226, 214, 0.82);
   font-size: 0.85rem;
 }
 
@@ -116,7 +122,7 @@
 
 .ocio-detail__key button {
   align-self: flex-start;
-  background: rgba(80, 160, 210, 0.28);
+  background: rgba(212, 180, 131, 0.28);
 }
 
 @media (max-width: 700px) {

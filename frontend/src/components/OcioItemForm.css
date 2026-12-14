@@ -14,8 +14,8 @@
   width: min(440px, 100%);
   padding: 1.25rem 1.2rem 1.1rem;
   border-radius: 14px;
-  border: 1px solid rgba(140, 184, 255, 0.22);
-  background: rgba(8, 14, 28, 0.96);
+  border: 1px solid rgba(212, 180, 131, 0.28);
+  background: rgba(12, 11, 10, 0.97);
   color: #e8eaef;
 }
 
@@ -40,7 +40,7 @@
   height: 180px;
   margin-bottom: 0.85rem;
   border-radius: 10px;
-  border: 1px dashed rgba(140, 184, 255, 0.28);
+  border: 1px dashed rgba(212, 180, 131, 0.32);
   background: rgba(255, 255, 255, 0.04);
   overflow: hidden;
 }
@@ -105,8 +105,8 @@
 }
 
 .ocio-item-form__save {
-  background: rgba(80, 160, 210, 0.28);
-  border-color: rgba(140, 200, 230, 0.45);
+  background: rgba(212, 180, 131, 0.28);
+  border-color: rgba(212, 180, 131, 0.5);
 }
 
 .ocio-item-form__error {
@@ -147,6 +147,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(8, 14, 28, 0.35);
+  background: rgba(12, 11, 10, 0.45);
   font-size: 0.78rem;
 }

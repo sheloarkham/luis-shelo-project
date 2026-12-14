@@ -1,13 +1,27 @@
+const nightCard = 'linear-gradient(165deg, rgba(26, 22, 18, 0.94), rgba(8, 8, 10, 0.92))'
+const brass = '#d4b483'
+const stone = '#c8bfb2'
+
+const statusChip = (estado, activeStatus) => ({
+  mt: 0.75,
+  height: 20,
+  fontSize: '0.65rem',
+  bgcolor: 'rgba(0, 0, 0, 0.55)',
+  color: estado === activeStatus ? brass : stone,
+  border: '1px solid rgba(212, 180, 131, 0.4)',
+  fontWeight: 'bold',
+})
+
 export const seriesListConfig = {
   sectionId: 'series',
   catalog: 'series',
   title: 'Series',
-  titleSx: { color: '#FFD700', fontWeight: 'bold', mb: 4, textAlign: 'center' },
+  titleSx: { color: brass, fontWeight: 'bold', mb: 4, textAlign: 'center' },
   emptyLabel: 'series',
   allCompletedMessage: 'Ya viste todas las series',
   activeGroups: [
-    { status: 'Viendo', label: 'Viendo', color: '#FFD700' },
-    { status: 'Pendiente', label: 'Pendiente', color: '#FFD700' },
+    { status: 'Viendo', label: 'Viendo', color: brass },
+    { status: 'Pendiente', label: 'Pendiente', color: stone },
   ],
   menuItems: [
     { status: 'Viendo', label: 'Marcar como Viendo' },
@@ -23,38 +37,15 @@ export const seriesListConfig = {
     { name: 'year', label: 'Año' },
   ],
   cardStyle: 'series',
-  titleColor: '#FFD700',
-  menuButtonColor: '#FFD700',
-  getCardBackground: (estado) => {
-    switch (estado) {
-      case 'Viendo':
-        return 'linear-gradient(135deg, rgba(255, 0, 150, 0.2), rgba(0, 204, 255, 0.2))'
-      case 'Pendiente':
-        return 'linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 140, 0, 0.2))'
-      case 'Completado':
-        return 'linear-gradient(135deg, rgba(0, 255, 127, 0.2), rgba(0, 128, 255, 0.2))'
-      default:
-        return 'rgba(255, 255, 255, 0.05)'
-    }
-  },
-  getChipSx: (estado) => ({
-    mt: 0.75,
-    height: 20,
-    fontSize: '0.65rem',
-    background:
-      estado === 'Completado'
-        ? 'linear-gradient(135deg, #00FF7F, #0080FF)'
-        : estado === 'Viendo'
-          ? 'linear-gradient(135deg, #FF0096, #00CCFF)'
-          : 'linear-gradient(135deg, #FFD700, #FF8C00)',
-    color: '#000',
-    fontWeight: 'bold',
-  }),
-  getCardExtraSx: () => ({
-    border: '1px solid rgba(255, 255, 255, 0.1)',
+  titleColor: brass,
+  menuButtonColor: brass,
+  getCardBackground: () => nightCard,
+  getChipSx: (estado) => statusChip(estado, 'Viendo'),
+  getCardExtraSx: (item) => ({
+    border: `1px solid ${item.Estado === 'Viendo' ? 'rgba(212, 180, 131, 0.55)' : 'rgba(212, 180, 131, 0.22)'}`,
     '&:hover': {
       transform: 'translateY(-6px)',
-      boxShadow: '0 12px 24px rgba(255, 215, 0, 0.35)',
+      boxShadow: '0 16px 32px rgba(0, 0, 0, 0.5)',
     },
   }),
   getMetaLines: (item) => {
@@ -67,12 +58,12 @@ export const gamesListConfig = {
   sectionId: 'games',
   catalog: 'games',
   title: 'Videojuegos',
-  titleSx: { mb: 3, color: 'white', textShadow: '2px 2px 4px rgba(0,0,0,0.8)' },
+  titleSx: { mb: 3, color: brass, textShadow: '0 2px 12px rgba(0,0,0,0.8)' },
   emptyLabel: 'juegos',
   allCompletedMessage: 'Ya completaste todos los juegos',
   activeGroups: [
-    { status: 'Jugando', label: 'Jugando', color: '#a78bfa' },
-    { status: 'Pendiente', label: 'Pendiente', color: '#fbbf24' },
+    { status: 'Jugando', label: 'Jugando', color: brass },
+    { status: 'Pendiente', label: 'Pendiente', color: stone },
   ],
   menuItems: [
     { status: 'Pendiente', label: 'Pendiente' },
@@ -98,18 +89,8 @@ export const gamesListConfig = {
     { name: 'synopsis', label: 'Sinopsis', multiline: true },
   ],
   cardStyle: 'solid',
-  getCardBackground: (estado) => {
-    switch (estado) {
-      case 'Jugando':
-        return 'linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%)'
-      case 'Pendiente':
-        return 'linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)'
-      case 'Completado':
-        return 'linear-gradient(135deg, #10b981 0%, #059669 100%)'
-      default:
-        return 'rgba(255, 255, 255, 0.9)'
-    }
-  },
+  getCardBackground: () => nightCard,
+  getChipSx: (estado) => statusChip(estado, 'Jugando'),
   getMetaLines: (item) => {
     const line = [item.releaseYear, item.developer].filter(Boolean).join(' • ')
     const hours = item.duration ? `${item.duration} horas` : ''
@@ -121,12 +102,12 @@ export const booksListConfig = {
   sectionId: 'books',
   catalog: 'books',
   title: 'Libros',
-  titleSx: { mb: 3, color: 'white', textShadow: '2px 2px 4px rgba(0,0,0,0.8)' },
+  titleSx: { mb: 3, color: brass, textShadow: '0 2px 12px rgba(0,0,0,0.8)' },
   emptyLabel: 'libros',
   allCompletedMessage: 'Ya leíste todos los libros',
   activeGroups: [
-    { status: 'Leyendo', label: 'Leyendo', color: '#60a5fa' },
-    { status: 'Pendiente', label: 'Pendiente', color: '#fb923c' },
+    { status: 'Leyendo', label: 'Leyendo', color: brass },
+    { status: 'Pendiente', label: 'Pendiente', color: stone },
   ],
   menuItems: [
     { status: 'Pendiente', label: 'Pendiente' },
@@ -152,18 +133,8 @@ export const booksListConfig = {
     { name: 'synopsis', label: 'Sinopsis', multiline: true },
   ],
   cardStyle: 'book',
-  getCardBackground: (estado) => {
-    switch (estado) {
-      case 'Leyendo':
-        return 'linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%)'
-      case 'Pendiente':
-        return 'linear-gradient(135deg, #fb923c 0%, #f97316 100%)'
-      case 'Leido':
-        return 'linear-gradient(135deg, #34d399 0%, #10b981 100%)'
-      default:
-        return 'rgba(255, 255, 255, 0.9)'
-    }
-  },
+  getCardBackground: () => nightCard,
+  getChipSx: (estado) => statusChip(estado, 'Leyendo'),
   getMetaLines: (item) => {
     const details = [item.releaseYear, item.pages ? `${item.pages} pág.` : ''].filter(Boolean).join(' • ')
     return [item.author, details].filter(Boolean)
@@ -174,12 +145,12 @@ export const animeListConfig = {
   sectionId: null,
   catalog: 'anime',
   title: 'Anime',
-  titleSx: { mb: 3, fontWeight: 'bold', color: '#ff6b6b' },
+  titleSx: { mb: 3, fontWeight: 'bold', color: brass },
   emptyLabel: 'animes',
   allCompletedMessage: 'Ya viste todo el anime',
   activeGroups: [
-    { status: 'Viendo', label: 'Viendo', color: '#667eea' },
-    { status: 'Pendiente', label: 'Pendiente', color: '#f5576c' },
+    { status: 'Viendo', label: 'Viendo', color: brass },
+    { status: 'Pendiente', label: 'Pendiente', color: stone },
   ],
   menuItems: [
     { status: 'Pendiente', label: 'Pendiente' },
@@ -203,18 +174,8 @@ export const animeListConfig = {
     { name: 'episodes', label: 'Episodios' },
   ],
   cardStyle: 'solid',
-  getCardBackground: (estado) => {
-    switch (estado) {
-      case 'Viendo':
-        return 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
-      case 'Pendiente':
-        return 'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)'
-      case 'Completado':
-        return 'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)'
-      default:
-        return 'rgba(255, 255, 255, 0.9)'
-    }
-  },
+  getCardBackground: () => nightCard,
+  getChipSx: (estado) => statusChip(estado, 'Viendo'),
   getMetaLines: (item) => {
     const line = [item.studio, item.year].filter(Boolean).join(' • ')
     const episodes = item.episodes ? `${item.episodes} episodios` : ''

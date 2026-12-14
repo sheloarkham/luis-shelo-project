@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import geminiAPI from '../services/geminiAPI'
 import { lookupCatalog } from '../services/ocioCatalog'
 import { readDetailCache, requestFreakFact, writeDetailCache } from '../services/freakFact'
@@ -18,9 +19,13 @@ const OcioDetailModal = ({ item, kind, onClose }) => {
     const onKeyDown = (event) => {
       if (event.key === 'Escape') onClose()
     }
-
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = previousOverflow
+      window.removeEventListener('keydown', onKeyDown)
+    }
   }, [onClose])
 
   useEffect(() => {
@@ -94,7 +99,7 @@ const OcioDetailModal = ({ item, kind, onClose }) => {
     details?.extra,
   ].filter(Boolean)
 
-  return (
+  return createPortal(
     <div className="ocio-detail__backdrop" onClick={onClose} role="presentation">
       <article
         className="ocio-detail"
@@ -141,7 +146,8 @@ const OcioDetailModal = ({ item, kind, onClose }) => {
           </div>
         </div>
       </article>
-    </div>
+    </div>,
+    document.body
   )
 }
 

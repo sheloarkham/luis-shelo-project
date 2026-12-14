@@ -19,7 +19,7 @@
   height: 34px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(8, 14, 28, 0.55);
+  background: rgba(12, 11, 10, 0.72);
   color: rgba(232, 236, 244, 0.88);
   cursor: pointer;
   backdrop-filter: blur(6px);
@@ -30,13 +30,13 @@
 .customize-toggle__btn:hover {
   transform: scale(1.06);
   border-color: rgba(255, 255, 255, 0.32);
-  background: rgba(12, 20, 36, 0.72);
+  background: rgba(28, 24, 18, 0.82);
 }
 
 .customize-toggle__btn--active {
-  color: #ff6b9d;
-  border-color: rgba(255, 107, 157, 0.45);
-  background: rgba(24, 10, 20, 0.72);
+  color: #d4b483;
+  border-color: rgba(212, 180, 131, 0.5);
+  background: rgba(24, 20, 14, 0.82);
 }
 
 .customize-toggle .customize-panel {

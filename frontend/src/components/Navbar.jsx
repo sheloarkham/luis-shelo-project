@@ -61,7 +61,7 @@ const Navbar = () => {
     minWidth: 'auto',
     px: 1,
     textShadow: '0 1px 8px rgba(0, 0, 0, 0.45)',
-    '&:hover': { bgcolor: 'rgba(80, 150, 255, 0.12)' },
+    '&:hover': { bgcolor: 'rgba(212, 180, 131, 0.12)' },
   }
 
   useEffect(() => {
@@ -220,10 +220,10 @@ const Navbar = () => {
     <>
       <AppBar position="fixed" sx={{ 
         zIndex: 1400,
-        background: 'transparent',
+        background: 'linear-gradient(180deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0) 100%)',
         color: navbarTextColor,
         boxShadow: 'none',
-        borderBottom: 'none',
+        borderBottom: '1px solid rgba(212, 180, 131, 0.16)',
         backdropFilter: 'none',
         transition: 'transform 0.3s ease',
         transform: visible ? 'translateY(0)' : 'translateY(-100%)',
@@ -282,6 +282,16 @@ const Navbar = () => {
               anchorEl={anchorEl}
               open={open}
               onClose={handleClose}
+              slotProps={{
+                paper: {
+                  sx: {
+                    bgcolor: 'rgba(12, 11, 10, 0.96)',
+                    color: '#e8e2d6',
+                    border: '1px solid rgba(212, 180, 131, 0.28)',
+                    backgroundImage: 'none',
+                  },
+                },
+              }}
             >
               <MenuItem onClick={() => handleOcioSection('anime')}>
                 Anime
@@ -355,7 +365,14 @@ const Navbar = () => {
         }}
         sx={{
           display: { xs: 'block', md: 'none' },
-          '& .MuiDrawer-paper': { boxSizing: 'border-box', width: 250 },
+          '& .MuiDrawer-paper': {
+            boxSizing: 'border-box',
+            width: 250,
+            bgcolor: '#0c0b0a',
+            color: '#e8e2d6',
+            backgroundImage: 'none',
+            borderRight: '1px solid rgba(212, 180, 131, 0.22)',
+          },
         }}
       >
         {drawer}

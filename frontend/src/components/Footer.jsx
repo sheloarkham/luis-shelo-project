@@ -12,7 +12,7 @@ const Footer = () => {
         mt: 'auto',
         background: 'transparent',
         color: 'var(--color-page-text)',
-        borderTop: '1px solid rgba(80, 150, 255, 0.15)',
+        borderTop: '1px solid rgba(212, 180, 131, 0.18)',
       }}
     >
       <Container maxWidth="lg">
