@@ -128,17 +128,17 @@ const GradeCalculator = () => {
           return (
             <Card key={subject.id} sx={{ 
               mb: 2.5,
-              background: 'rgba(12, 11, 10, 0.72)',
-              border: '1px solid rgba(212, 180, 131, 0.28)',
+              background: 'rgba(0, 0, 0, 0.88)',
+              border: '1px solid rgba(252, 238, 10, 0.28)',
               borderRadius: 2,
               backdropFilter: 'blur(6px)',
               boxShadow: 'none',
             }}>
               <CardContent sx={{ p: 2.5 }}>
                 <Box sx={{ 
-                  bgcolor: 'rgba(12, 11, 10, 0.72)',
-                  border: '1px solid rgba(212, 180, 131, 0.28)',
-                  color: '#f3efe6',
+                  bgcolor: 'rgba(0, 0, 0, 0.88)',
+                  border: '1px solid rgba(252, 238, 10, 0.28)',
+                  color: '#f3f5f7',
                   p: 2,
                   borderRadius: 1.5,
                   mb: 2.5,
@@ -152,13 +152,13 @@ const GradeCalculator = () => {
                       right: 8,
                       top: 8,
                       color: 'rgba(255, 190, 190, 0.85)',
-                      bgcolor: 'rgba(12, 11, 10, 0.62)',
+                      bgcolor: 'rgba(0, 0, 0, 0.84)',
                       border: '1px solid rgba(255, 120, 120, 0.22)',
                     }}
                   >
                     <DeleteIcon />
                   </IconButton>
-                  <Typography variant="h4" sx={{ fontWeight: 400, color: '#d4b483' }}>
+                  <Typography variant="h4" sx={{ fontWeight: 400, color: '#fcee0a' }}>
                     {currentAverage > 0 ? currentAverage.toFixed(2).replace('.', ',') : '—'}
                   </Typography>
                   <Typography variant="caption" sx={{ color: 'var(--color-muted)' }}>
@@ -222,10 +222,10 @@ const GradeCalculator = () => {
                           size="small"
                           onClick={() => addGrade(subject.id)}
                           sx={{ 
-                            bgcolor: 'rgba(12, 11, 10, 0.72)',
-                            border: '1px solid rgba(212, 180, 131, 0.28)',
-                            color: '#d4b483',
-                            '&:hover': { bgcolor: 'rgba(42, 34, 22, 0.62)' }
+                            bgcolor: 'rgba(0, 0, 0, 0.88)',
+                            border: '1px solid rgba(252, 238, 10, 0.28)',
+                            color: '#fcee0a',
+                            '&:hover': { bgcolor: 'rgba(252, 238, 10, 0.12)' }
                           }}
                         >
                           <AddIcon />
@@ -235,7 +235,7 @@ const GradeCalculator = () => {
                             size="small"
                             onClick={() => removeGrade(subject.id, index)}
                             sx={{ 
-                              bgcolor: 'rgba(12, 11, 10, 0.72)',
+                              bgcolor: 'rgba(0, 0, 0, 0.88)',
                               border: '1px solid rgba(255, 120, 120, 0.22)',
                               color: 'rgba(255, 190, 190, 0.85)',
                               '&:hover': { bgcolor: 'rgba(60, 20, 30, 0.45)' }
@@ -255,7 +255,7 @@ const GradeCalculator = () => {
                     fullWidth
                     variant="contained"
                     sx={{ 
-                      bgcolor: 'rgba(12, 11, 10, 0.72)',
+                      bgcolor: 'rgba(0, 0, 0, 0.88)',
                       border: '1px solid rgba(255, 120, 120, 0.22)',
                       color: 'rgba(255, 190, 190, 0.9)',
                       py: 1.25,
@@ -285,11 +285,11 @@ const GradeCalculator = () => {
           right: 24,
           width: 56,
           height: 56,
-          bgcolor: 'rgba(12, 11, 10, 0.9)',
-          border: '1px solid rgba(212, 180, 131, 0.45)',
-          color: '#d4b483',
+          bgcolor: 'rgba(0, 0, 0, 0.92)',
+          border: '1px solid rgba(252, 238, 10, 0.45)',
+          color: '#fcee0a',
           boxShadow: 'none',
-          '&:hover': { bgcolor: 'rgba(42, 34, 22, 0.9)' }
+          '&:hover': { bgcolor: 'rgba(252, 238, 10, 0.16)' }
         }}
         onClick={createNewSubject}
       >

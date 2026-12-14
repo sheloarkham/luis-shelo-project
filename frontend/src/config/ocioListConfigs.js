@@ -1,6 +1,6 @@
-const nightCard = 'linear-gradient(165deg, rgba(26, 22, 18, 0.94), rgba(8, 8, 10, 0.92))'
-const brass = '#d4b483'
-const stone = '#c8bfb2'
+const nightCard = 'linear-gradient(165deg, rgba(4, 6, 12, 0.97), rgba(0, 0, 0, 0.96))'
+const brass = '#fcee0a'
+const stone = '#9aa6b2'
 
 const statusChip = (estado, activeStatus) => ({
   mt: 0.75,
@@ -8,7 +8,7 @@ const statusChip = (estado, activeStatus) => ({
   fontSize: '0.65rem',
   bgcolor: 'rgba(0, 0, 0, 0.55)',
   color: estado === activeStatus ? brass : stone,
-  border: '1px solid rgba(212, 180, 131, 0.4)',
+  border: '1px solid rgba(252, 238, 10, 0.4)',
   fontWeight: 'bold',
 })
 
@@ -42,7 +42,7 @@ export const seriesListConfig = {
   getCardBackground: () => nightCard,
   getChipSx: (estado) => statusChip(estado, 'Viendo'),
   getCardExtraSx: (item) => ({
-    border: `1px solid ${item.Estado === 'Viendo' ? 'rgba(212, 180, 131, 0.55)' : 'rgba(212, 180, 131, 0.22)'}`,
+    border: `1px solid ${item.Estado === 'Viendo' ? 'rgba(252, 238, 10, 0.55)' : 'rgba(252, 238, 10, 0.22)'}`,
     '&:hover': {
       transform: 'translateY(-6px)',
       boxShadow: '0 16px 32px rgba(0, 0, 0, 0.5)',

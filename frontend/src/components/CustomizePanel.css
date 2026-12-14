@@ -10,7 +10,7 @@
   padding: 10px 12px;
   min-width: 148px;
   border-radius: 12px;
-  background: rgba(12, 11, 10, 0.92);
+  background: rgba(0, 0, 0, 0.94);
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
 }
@@ -76,8 +76,8 @@
   align-items: center;
   gap: 12px 18px;
   padding: 12px 20px;
-  background: rgba(12, 11, 10, 0.94);
-  border-bottom: 1px solid rgba(212, 180, 131, 0.35);
+  background: rgba(0, 0, 0, 0.94);
+  border-bottom: 1px solid rgba(252, 238, 10, 0.35);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
@@ -191,7 +191,7 @@
 
 .customize-theme-btn--active {
   border-color: var(--color-accent);
-  background: rgba(42, 34, 22, 0.72);
+  background: rgba(252, 238, 10, 0.12);
 }
 
 .customize-theme-swatch {
@@ -212,5 +212,5 @@
 
 .customize-reset-btn:hover {
   border-color: var(--color-border-hover) !important;
-  background: rgba(42, 34, 22, 0.55) !important;
+  background: rgba(252, 238, 10, 0.1) !important;
 }

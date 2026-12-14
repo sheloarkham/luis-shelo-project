@@ -7,8 +7,8 @@
   max-width: 140px;
   padding: 6px 10px;
   border-radius: 6px;
-  border: 1px solid rgba(212, 180, 131, 0.45);
-  background: rgba(12, 11, 10, 0.72);
+  border: 1px solid rgba(252, 238, 10, 0.45);
+  background: rgba(0, 0, 0, 0.88);
   color: var(--color-page-text);
   font-size: 0.85rem;
 }
@@ -43,7 +43,7 @@
 
 .gym-reset-btn:hover {
   border-color: var(--color-border-hover);
-  background: rgba(42, 34, 22, 0.62);
+  background: rgba(252, 238, 10, 0.12);
 }
 
 .gym-days-grid {
@@ -54,10 +54,10 @@
 
 .gym-day-card {
   position: relative;
-  border: 1px solid rgba(212, 180, 131, 0.22);
+  border: 1px solid rgba(252, 238, 10, 0.22);
   border-radius: 14px;
   padding: 28px 24px;
-  background: rgba(12, 11, 10, 0.72);
+  background: rgba(0, 0, 0, 0.88);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   overflow: hidden;
@@ -66,7 +66,7 @@
 
 .gym-day-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(212, 180, 131, 0.42);
+  border-color: rgba(252, 238, 10, 0.42);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
 }
 
@@ -78,9 +78,9 @@
   display: inline-block;
   padding: 6px 14px;
   margin-bottom: 12px;
-  background: rgba(212, 180, 131, 0.14);
-  border: 1px solid rgba(212, 180, 131, 0.32);
-  color: #e6d7b8;
+  background: rgba(252, 238, 10, 0.14);
+  border: 1px solid rgba(252, 238, 10, 0.32);
+  color: #f4f6f0;
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -238,8 +238,8 @@
   gap: 6px;
   padding: 6px;
   border-radius: 8px;
-  border: 1px solid rgba(212, 180, 131, 0.24);
-  background: rgba(12, 11, 10, 0.5);
+  border: 1px solid rgba(252, 238, 10, 0.24);
+  background: rgba(0, 0, 0, 0.8);
   color: var(--color-page-text);
   font-size: 0.68rem;
   letter-spacing: 0.03em;
@@ -254,8 +254,8 @@
 }
 
 .gym-image-option--active {
-  border-color: rgba(212, 180, 131, 0.85);
-  box-shadow: 0 0 0 1px rgba(212, 180, 131, 0.5);
+  border-color: rgba(252, 238, 10, 0.85);
+  box-shadow: 0 0 0 1px rgba(252, 238, 10, 0.5);
 }
 
 .gym-exercise-edit {
@@ -282,7 +282,7 @@
   padding: 0;
   border: none;
   background: none;
-  color: #e6d7b8;
+  color: #f4f6f0;
   font-size: 0.82rem;
   letter-spacing: 0.04em;
   cursor: pointer;

@@ -61,7 +61,7 @@ const Navbar = () => {
     minWidth: 'auto',
     px: 1,
     textShadow: '0 1px 8px rgba(0, 0, 0, 0.45)',
-    '&:hover': { bgcolor: 'rgba(212, 180, 131, 0.12)' },
+    '&:hover': { bgcolor: 'rgba(252, 238, 10, 0.12)' },
   }
 
   useEffect(() => {
@@ -223,7 +223,7 @@ const Navbar = () => {
         background: 'linear-gradient(180deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0) 100%)',
         color: navbarTextColor,
         boxShadow: 'none',
-        borderBottom: '1px solid rgba(212, 180, 131, 0.16)',
+        borderBottom: '1px solid rgba(252, 238, 10, 0.16)',
         backdropFilter: 'none',
         transition: 'transform 0.3s ease',
         transform: visible ? 'translateY(0)' : 'translateY(-100%)',
@@ -285,9 +285,9 @@ const Navbar = () => {
               slotProps={{
                 paper: {
                   sx: {
-                    bgcolor: 'rgba(12, 11, 10, 0.96)',
-                    color: '#e8e2d6',
-                    border: '1px solid rgba(212, 180, 131, 0.28)',
+                    bgcolor: 'rgba(0, 0, 0, 0.96)',
+                    color: '#f3f5f7',
+                    border: '1px solid rgba(252, 238, 10, 0.28)',
                     backgroundImage: 'none',
                   },
                 },
@@ -368,10 +368,10 @@ const Navbar = () => {
           '& .MuiDrawer-paper': {
             boxSizing: 'border-box',
             width: 250,
-            bgcolor: '#0c0b0a',
-            color: '#e8e2d6',
+            bgcolor: '#000000',
+            color: '#f3f5f7',
             backgroundImage: 'none',
-            borderRight: '1px solid rgba(212, 180, 131, 0.22)',
+            borderRight: '1px solid rgba(252, 238, 10, 0.22)',
           },
         }}
       >

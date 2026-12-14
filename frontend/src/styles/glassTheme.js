@@ -12,7 +12,7 @@ export const glassTextFieldSx = {
 
     '&:hover fieldset': { borderColor: 'rgba(180, 190, 210, 0.36)' },
 
-    '&.Mui-focused fieldset': { borderColor: 'rgba(212, 180, 131, 0.7)' },
+    '&.Mui-focused fieldset': { borderColor: 'rgba(252, 238, 10, 0.7)' },
 
   },
 
@@ -48,7 +48,7 @@ export const glassTabsSx = {
 
   '& .MuiTabs-indicator': {
 
-    backgroundColor: '#d4b483',
+    backgroundColor: '#fcee0a',
 
     height: 2,
 
@@ -76,7 +76,7 @@ export const glassSearchFieldSx = {
 
     '&:hover fieldset': { borderColor: 'rgba(180, 190, 210, 0.36)' },
 
-    '&.Mui-focused fieldset': { borderColor: 'rgba(212, 180, 131, 0.7)' },
+    '&.Mui-focused fieldset': { borderColor: 'rgba(252, 238, 10, 0.7)' },
 
   },
 
