@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import Card from '@mui/material/Card'
 import CardMedia from '@mui/material/CardMedia'
 import Typography from '@mui/material/Typography'
@@ -15,6 +16,7 @@ import {
 } from '../styles/ocioCardStyles'
 import ScrollReveal from './ScrollReveal'
 import { scrollRevealStagger } from '../utils/scrollRevealStagger'
+import './OcioItemForm.css'
 
 const defaultChipSx = {
   mt: 0.75,
@@ -34,7 +36,29 @@ const solidCardSx = {
   },
 }
 
-export default function OcioMediaCard({ item, index, config, onMenuOpen }) {
+function CardPicture({ src, alt, sx }) {
+  const [broken, setBroken] = useState(false)
+
+  useEffect(() => {
+    setBroken(false)
+  }, [src])
+
+  if (!src || broken) return null
+
+  return (
+    <CardMedia
+      component="img"
+      image={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      sx={sx}
+      onError={() => setBroken(true)}
+    />
+  )
+}
+
+export default function OcioMediaCard({ item, index, config, onMenuOpen, onEdit }) {
   const { cardStyle, getCardBackground, getChipSx, getMetaLines, getCardExtraSx, titleColor, menuButtonColor } =
     config
 
@@ -80,12 +104,9 @@ export default function OcioMediaCard({ item, index, config, onMenuOpen }) {
               pointerEvents: 'none',
             }}
           >
-            <CardMedia
-              component="img"
-              image={item.image}
+            <CardPicture
+              src={item.image}
               alt={item.title}
-              loading="lazy"
-              decoding="async"
               sx={{
                 maxWidth: '68%',
                 maxHeight: '70%',
@@ -96,21 +117,22 @@ export default function OcioMediaCard({ item, index, config, onMenuOpen }) {
             />
           </Box>
         ) : (
-          <CardMedia
-            component="img"
-            image={item.image}
-            alt={item.title}
-            loading="lazy"
-            decoding="async"
-            sx={ocioCardMediaSx}
-          />
+          <CardPicture src={item.image} alt={item.title} sx={ocioCardMediaSx} />
         )}
+
+        <button
+          type="button"
+          className={item.image ? 'ocio-card-image-btn' : 'ocio-card-image-empty'}
+          onClick={onEdit}
+        >
+          {item.image ? 'Imagen' : 'Agregar imagen'}
+        </button>
 
         <IconButton size="small" onClick={(e) => onMenuOpen(e, item.title)} sx={menuSx}>
           <MoreVertIcon sx={{ fontSize: 18 }} />
         </IconButton>
 
-        <Box sx={ocioCardOverlaySx}>
+        <Box sx={{ ...ocioCardOverlaySx, pointerEvents: 'none' }}>
           <Typography variant="subtitle2" sx={titleSx}>
             {item.title}
           </Typography>

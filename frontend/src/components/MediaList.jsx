@@ -7,6 +7,7 @@ import { ocioCardsGridSx } from '../styles/ocioCardStyles'
 import { isOcioCompletedStatus } from '../utils/ocioStatus'
 import ScrollReveal from './ScrollReveal'
 import OcioMediaCard from './OcioMediaCard'
+import OcioItemForm from './OcioItemForm'
 
 export default function MediaList({
   searchTerm = '',
@@ -14,9 +15,12 @@ export default function MediaList({
   items,
   updateStatus,
   deleteItem,
+  addItem,
+  updateItem,
 }) {
   const [anchorEl, setAnchorEl] = useState(null)
   const [selectedTitle, setSelectedTitle] = useState(null)
+  const [editor, setEditor] = useState(null)
 
   const normalizedSearch = searchTerm.toLowerCase()
 
@@ -50,6 +54,21 @@ export default function MediaList({
     handleMenuClose()
   }
 
+  const openEditor = (item) => {
+    handleMenuClose()
+    setEditor(item ? { item } : { item: null })
+  }
+
+  const handleSave = (draft) => {
+    const result = editor?.item
+      ? updateItem(editor.item.title, draft)
+      : addItem({ ...config.blankItem, ...draft })
+
+    if (!result?.ok) return result?.error || 'No se pudo guardar'
+    setEditor(null)
+    return ''
+  }
+
   const renderCard = (item, index) => (
     <OcioMediaCard
       key={item.title}
@@ -57,6 +76,7 @@ export default function MediaList({
       index={index}
       config={config}
       onMenuOpen={handleMenuOpen}
+      onEdit={() => openEditor(item)}
     />
   )
 
@@ -110,6 +130,10 @@ export default function MediaList({
         </Typography>
       </ScrollReveal>
 
+      <button type="button" className="ocio-add-btn" onClick={() => openEditor(null)}>
+        {config.addLabel}
+      </button>
+
       {activeItems.length === 0 && completedItems.length === 0 ? (
         <Typography variant="body1" sx={{ color: 'rgba(255, 255, 255, 0.7)', textAlign: 'center', py: 4 }}>
           {searchTerm
@@ -126,6 +150,11 @@ export default function MediaList({
       )}
 
       <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={handleMenuClose}>
+        <MenuItem
+          onClick={() => openEditor(items.find((item) => item.title === selectedTitle) ?? null)}
+        >
+          Editar
+        </MenuItem>
         {config.menuItems.map((menuItem) => (
           <MenuItem key={menuItem.status} onClick={() => handleStatusChange(menuItem.status)}>
             {menuItem.label}
@@ -137,6 +166,15 @@ export default function MediaList({
           </MenuItem>
         )}
       </Menu>
+
+      {editor && (
+        <OcioItemForm
+          config={config}
+          item={editor.item}
+          onCancel={() => setEditor(null)}
+          onSave={handleSave}
+        />
+      )}
     </Box>
   )
 }

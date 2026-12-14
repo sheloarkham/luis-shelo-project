@@ -10,9 +10,10 @@ export const useOcioListSync = (storageKey, setItems) => {
 
       try {
         const saved = localStorage.getItem(storageKey)
-        if (saved) {
-          setItems(JSON.parse(saved))
-        }
+        if (!saved) return
+
+        const parsed = JSON.parse(saved)
+        setItems((current) => (JSON.stringify(current) === saved ? current : parsed))
       } catch {
         // ignore invalid storage
       }

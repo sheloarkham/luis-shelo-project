@@ -14,6 +14,13 @@ export const seriesListConfig = {
     { status: 'Completado', label: 'Marcar como Completado' },
   ],
   allowDelete: true,
+  addLabel: 'Agregar serie',
+  blankItem: { title: '', episodes: '', year: '', image: '', Estado: 'Pendiente' },
+  fields: [
+    { name: 'title', label: 'Título', required: true },
+    { name: 'episodes', label: 'Episodios' },
+    { name: 'year', label: 'Año' },
+  ],
   cardStyle: 'series',
   titleColor: '#FFD700',
   menuButtonColor: '#FFD700',
@@ -49,7 +56,10 @@ export const seriesListConfig = {
       boxShadow: '0 12px 24px rgba(255, 215, 0, 0.35)',
     },
   }),
-  getMetaLines: (item) => [`${item.year} • ${item.episodes} episodios`],
+  getMetaLines: (item) => {
+    const parts = [item.year, item.episodes ? `${item.episodes} episodios` : ''].filter(Boolean)
+    return parts.length ? [parts.join(' • ')] : []
+  },
 }
 
 export const gamesListConfig = {
@@ -68,6 +78,23 @@ export const gamesListConfig = {
     { status: 'Completado', label: 'Completado' },
   ],
   allowDelete: true,
+  addLabel: 'Agregar juego',
+  blankItem: {
+    title: '',
+    releaseYear: '',
+    developer: '',
+    duration: '',
+    synopsis: '',
+    image: '',
+    Estado: 'Pendiente',
+  },
+  fields: [
+    { name: 'title', label: 'Título', required: true },
+    { name: 'developer', label: 'Desarrollador' },
+    { name: 'releaseYear', label: 'Año' },
+    { name: 'duration', label: 'Horas' },
+    { name: 'synopsis', label: 'Sinopsis', multiline: true },
+  ],
   cardStyle: 'solid',
   getCardBackground: (estado) => {
     switch (estado) {
@@ -81,10 +108,11 @@ export const gamesListConfig = {
         return 'rgba(255, 255, 255, 0.9)'
     }
   },
-  getMetaLines: (item) => [
-    `${item.releaseYear} • ${item.developer}`,
-    `${item.duration} horas`,
-  ],
+  getMetaLines: (item) => {
+    const line = [item.releaseYear, item.developer].filter(Boolean).join(' • ')
+    const hours = item.duration ? `${item.duration} horas` : ''
+    return [line, hours].filter(Boolean)
+  },
 }
 
 export const booksListConfig = {
@@ -103,6 +131,23 @@ export const booksListConfig = {
     { status: 'Leido', label: 'Leído' },
   ],
   allowDelete: true,
+  addLabel: 'Agregar libro',
+  blankItem: {
+    title: '',
+    author: '',
+    releaseYear: '',
+    pages: '',
+    synopsis: '',
+    image: '',
+    Estado: 'Pendiente',
+  },
+  fields: [
+    { name: 'title', label: 'Título', required: true },
+    { name: 'author', label: 'Autor' },
+    { name: 'releaseYear', label: 'Año' },
+    { name: 'pages', label: 'Páginas' },
+    { name: 'synopsis', label: 'Sinopsis', multiline: true },
+  ],
   cardStyle: 'book',
   getCardBackground: (estado) => {
     switch (estado) {
@@ -116,7 +161,10 @@ export const booksListConfig = {
         return 'rgba(255, 255, 255, 0.9)'
     }
   },
-  getMetaLines: (item) => [item.author, `${item.releaseYear} • ${item.pages} pág.`],
+  getMetaLines: (item) => {
+    const details = [item.releaseYear, item.pages ? `${item.pages} pág.` : ''].filter(Boolean).join(' • ')
+    return [item.author, details].filter(Boolean)
+  },
 }
 
 export const animeListConfig = {
@@ -135,6 +183,21 @@ export const animeListConfig = {
     { status: 'Completado', label: 'Completado' },
   ],
   allowDelete: true,
+  addLabel: 'Agregar anime',
+  blankItem: {
+    title: '',
+    episodes: '',
+    studio: '',
+    year: '',
+    image: '',
+    Estado: 'Pendiente',
+  },
+  fields: [
+    { name: 'title', label: 'Título', required: true },
+    { name: 'studio', label: 'Estudio' },
+    { name: 'year', label: 'Año' },
+    { name: 'episodes', label: 'Episodios' },
+  ],
   cardStyle: 'solid',
   getCardBackground: (estado) => {
     switch (estado) {
@@ -148,5 +211,9 @@ export const animeListConfig = {
         return 'rgba(255, 255, 255, 0.9)'
     }
   },
-  getMetaLines: (item) => [`${item.studio} • ${item.year}`, `${item.episodes} episodios`],
+  getMetaLines: (item) => {
+    const line = [item.studio, item.year].filter(Boolean).join(' • ')
+    const episodes = item.episodes ? `${item.episodes} episodios` : ''
+    return [line, episodes].filter(Boolean)
+  },
 }
