@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { apagar, fijarSonido, intentarSonido, reproducir } from './paseoAmbiente'
+import { apagar, fijarSonido, intentarSonido } from './paseoAmbiente'
 import './Paseo.css'
 
 const PORTADA = '/paseo/portada.jpg'
@@ -8,85 +8,34 @@ const PAGINAS_CAP_1 = [
   {
     src: '/paseo/01.jpg',
     alt: 'Capítulo 1. El bus sale de General Pinto al anochecer, rumbo a Chiloé.',
-    sonidos: [
-      { en: 0.06, id: 'bus' },
-      { en: 0.3, id: 'bosque' },
-      { en: 0.55, id: 'micro' },
-      { en: 0.8, id: 'escalofrio' },
-    ],
   },
   {
     src: '/paseo/02.jpg',
     alt: 'En la micro, y luego el transbordador hasta la isla de Chiloé.',
-    sonidos: [
-      { en: 0.08, id: 'micro' },
-      { en: 0.42, id: 'bus' },
-      { en: 0.75, id: 'ferry' },
-    ],
   },
   {
     src: '/paseo/03.jpg',
     alt: 'Llegan a la cabaña. De noche, una mano golpea la ventana.',
-    sonidos: [
-      { en: 0.06, id: 'bus' },
-      { en: 0.32, id: 'pasos' },
-      { en: 0.55, id: 'lluvia' },
-      { en: 0.82, id: 'golpe' },
-    ],
   },
   {
     src: '/paseo/04.jpg',
     alt: 'Hernán llama desde afuera. Algo revienta la pared.',
-    sonidos: [
-      { en: 0.06, id: 'telefono' },
-      { en: 0.32, id: 'tension' },
-      { en: 0.58, id: 'escopeta' },
-      { en: 0.82, id: 'pasos' },
-    ],
   },
   {
     src: '/paseo/05.jpg',
     alt: 'María, una coordinadora, pide que vuelvan a dar la luz. Un grito recorre el pasillo.',
-    sonidos: [
-      { en: 0.08, id: 'click' },
-      { en: 0.4, id: 'escalofrio' },
-      { en: 0.58, id: 'escopetas' },
-      { en: 0.58, id: 'grito' },
-      { en: 0.82, id: 'corrida' },
-    ],
   },
   {
     src: '/paseo/06.jpg',
     alt: 'Los celulares no sirven. Golpean la puerta y el grupo se esconde.',
-    sonidos: [
-      { en: 0.08, id: 'tension' },
-      { en: 0.38, id: 'golpes' },
-      { en: 0.55, id: 'portazo' },
-      { en: 0.8, id: 'estampida' },
-    ],
   },
   {
     src: '/paseo/07.jpg',
     alt: 'Un hacha rompe la puerta. Escapan por la ventana y empieza la cacería.',
-    sonidos: [
-      { en: 0.08, id: 'pasos' },
-      { en: 0.34, id: 'hacha' },
-      { en: 0.58, id: 'madera' },
-      { en: 0.82, id: 'vidrio' },
-      { en: 0.82, id: 'grito' },
-      { en: 0.82, id: 'corrida' },
-    ],
   },
   {
     src: '/paseo/08.jpg',
     alt: 'Corren por el bosque. Continuará en el capítulo 2, Despertar.',
-    sonidos: [
-      { en: 0.08, id: 'corrida' },
-      { en: 0.38, id: 'caida' },
-      { en: 0.62, id: 'bosque' },
-      { en: 0.84, id: 'presencia' },
-      { en: 0.84, id: 'gritoLejos' },
-    ],
   },
 ]
 
@@ -94,42 +43,18 @@ const PAGINAS_CAP_2 = [
   {
     src: '/paseo/c2-01.jpg',
     alt: 'Capítulo 2. Nacho despierta en el bosque y una figura de ojos rojos se le acerca.',
-    sonidos: [
-      { en: 0.1, id: 'lluvia' },
-      { en: 0.1, id: 'gritoLejos' },
-      { en: 0.48, id: 'bosque' },
-      { en: 0.78, id: 'presencia' },
-      { en: 0.78, id: 'grito' },
-    ],
   },
   {
     src: '/paseo/c2-02.jpg',
     alt: 'El grupo encuentra a Nacho herido en el suelo del bosque.',
-    sonidos: [
-      { en: 0.08, id: 'grito' },
-      { en: 0.08, id: 'corrida' },
-      { en: 0.45, id: 'pasos' },
-      { en: 0.78, id: 'tension' },
-    ],
   },
   {
     src: '/paseo/c2-03.jpg',
     alt: 'Examinan una mordida en la cabeza de Nacho.',
-    sonidos: [
-      { en: 0.1, id: 'bosque' },
-      { en: 0.45, id: 'tension' },
-      { en: 0.78, id: 'escalofrio' },
-    ],
   },
   {
     src: '/paseo/c2-04.jpg',
     alt: 'Se refugian junto a una cabaña y hablan de Samuel y de lo que los persigue.',
-    sonidos: [
-      { en: 0.1, id: 'bosque' },
-      { en: 0.42, id: 'grito' },
-      { en: 0.42, id: 'corrida' },
-      { en: 0.78, id: 'tension' },
-    ],
   },
 ]
 
@@ -160,7 +85,7 @@ function acercarZoom(actual, delta) {
   return Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, siguiente))
 }
 
-function Lector({ src, alt, sonidos, onSonido }) {
+function Lector({ src, alt }) {
   const marcoRef = useRef(null)
   const arrastre = useRef(null)
   const [zoom, setZoom] = useState(1)
@@ -185,56 +110,6 @@ function Lector({ src, alt, sonidos, onSonido }) {
     marco.scrollTop = 0
     marco.scrollLeft = 0
   }, [src])
-
-  useEffect(() => {
-    const marco = marcoRef.current
-    const imagen = marco?.querySelector('img')
-    if (!marco || !imagen || !sonidos?.length || !onSonido) return undefined
-    const tocados = new Set()
-    const cola = []
-    let reloj = null
-    let muerto = false
-
-    const bombear = () => {
-      if (muerto) return
-      const id = cola.shift()
-      if (!id) {
-        reloj = null
-        return
-      }
-      onSonido(id)
-      reloj = window.setTimeout(bombear, 420)
-    }
-
-    const revisar = () => {
-      if (!imagen.clientHeight) return
-      const cabeEntera = marco.scrollHeight <= marco.clientHeight + 12
-      const progreso = cabeEntera
-        ? 1
-        : marco.scrollTop / Math.max(1, marco.scrollHeight - marco.clientHeight)
-      const linea = Math.max(0.2, progreso)
-      sonidos.forEach((cue, indiceCue) => {
-        if (tocados.has(indiceCue) || cue.en > linea + 0.03) return
-        tocados.add(indiceCue)
-        cola.push(cue.id)
-      })
-      if (cola.length && !reloj) bombear()
-    }
-
-    revisar()
-    marco.addEventListener('scroll', revisar, { passive: true })
-    imagen.addEventListener('load', revisar)
-    const observador = new ResizeObserver(revisar)
-    observador.observe(marco)
-    observador.observe(imagen)
-    return () => {
-      muerto = true
-      window.clearTimeout(reloj)
-      marco.removeEventListener('scroll', revisar)
-      imagen.removeEventListener('load', revisar)
-      observador.disconnect()
-    }
-  }, [onSonido, sonidos, src])
 
   useEffect(() => {
     const marco = marcoRef.current
@@ -360,11 +235,6 @@ function Paseo() {
   useEffect(() => {
     fijarSonido(fase === 'portada')
   }, [fase])
-
-  const alSonido = useCallback((id) => {
-    intentarSonido()
-    reproducir(id)
-  }, [])
 
   const irAlMenu = useCallback(() => {
     setFase('menu')
@@ -555,7 +425,7 @@ function Paseo() {
           </header>
 
           <main className="paseo-visor">
-            <Lector src={pagina.src} alt={pagina.alt} sonidos={pagina.sonidos} onSonido={alSonido} />
+            <Lector src={pagina.src} alt={pagina.alt} />
           </main>
 
           <footer className="paseo-dock">

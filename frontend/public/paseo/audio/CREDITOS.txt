@@ -1,5 +1,2 @@
-Música: ambient_horror_song.mp3, ShggothSlave, CC0.
-Grito: scream_horror1.mp3, Vinrax, CC0.
-Escopeta: shotty.wav, Vincent Sevedge, CC BY 3.0.
-Efectos de puerta, pasos, vidrio, madera, agua, aire, motor, calle, trueno y golpes: 100 CC0 SFX #2, rubberduck, CC0.
-Estallido: explosion.mp3, n4, CC0.
+Piano: vampires_piano.mp3, TAD, CC0.
+Grillos: crickets.mp3, Wolfgang_ / Ted Kerr, CC0.
