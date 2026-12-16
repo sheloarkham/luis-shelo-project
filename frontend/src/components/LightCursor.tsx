@@ -13,7 +13,7 @@ type ThemeCustomization = {
   cursorThemeRef: { current: string }
 }
 
-const GLOW_RADIUS = 96
+const GLOW_RADIUS = 54
 
 const resolveGlow = (isYeniPage: boolean, themeId: string): CursorGlow => {
   const theme = isYeniPage ? CURSOR_THEMES.pink : getCursorTheme(themeId)
@@ -49,7 +49,7 @@ const LightCursor = () => {
       const colors = `${theme.glowInner}|${theme.glowMid}`
       if (colors !== lastColors) {
         lastColors = colors
-        glow.style.background = `radial-gradient(circle, ${theme.glowInner} 0%, ${theme.glowMid} 55%, transparent 72%)`
+        glow.style.background = `radial-gradient(circle, ${theme.glowInner} 0%, ${theme.glowMid} 28%, transparent 52%)`
       }
 
       glow.style.opacity = '1'

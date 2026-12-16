@@ -49,6 +49,16 @@ export const CURSOR_THEMES = {
     glowMid: 'rgba(255, 200, 80, 0.22)',
     particle: 'rgba(255, 245, 190, 0.95)',
   },
+  brand: {
+    id: 'brand',
+    label: 'Sangre',
+    swatch: '#8f1d22',
+    core: 'rgba(255, 214, 196, 0.95)',
+    coreInner: 'rgba(255, 236, 226, 0.9)',
+    glowInner: 'rgba(255, 58, 36, 0.72)',
+    glowMid: 'rgba(92, 8, 12, 0.38)',
+    particle: 'rgba(176, 36, 40, 0.9)',
+  },
 }
 
 export const CURSOR_THEME_IDS = Object.keys(CURSOR_THEMES)
@@ -61,4 +71,4 @@ export const YENI_HEART_CURSOR = {
   particle: '#ff6b9d',
 }
 
-export const getCursorTheme = (id) => CURSOR_THEMES[id] || CURSOR_THEMES.gold
+export const getCursorTheme = (id) => CURSOR_THEMES[id] || CURSOR_THEMES.brand

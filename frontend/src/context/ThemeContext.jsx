@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import { DEFAULT_THEME } from './themeDefaults'
 
 import { DEFAULT_BACKGROUND_ID, BACKGROUND_THEMES } from '../constants/backgroundThemes'
+import { CURSOR_THEMES } from '../constants/cursorThemes'
 
 
 
@@ -14,13 +15,20 @@ export const DEFAULT_SETTINGS = {
 
   backgroundId: DEFAULT_BACKGROUND_ID,
 
-  cursorTheme: 'gold',
+  cursorTheme: 'brand',
 
 }
 
 
 
 const ThemeContext = createContext(null)
+
+const resolveCursorTheme = (parsed) => {
+  const saved = parsed.cursorTheme
+  if (saved === 'gold' && !parsed.cursorSet) return 'brand'
+  if (saved && CURSOR_THEMES[saved]) return saved
+  return 'brand'
+}
 
 
 
@@ -62,7 +70,7 @@ const loadSettings = () => {
 
       backgroundId,
 
-      cursorTheme: parsed.cursorTheme || DEFAULT_SETTINGS.cursorTheme,
+      cursorTheme: resolveCursorTheme(parsed),
 
     }
 
@@ -122,7 +130,7 @@ export function ThemeProvider({ children }) {
 
   const setCursorTheme = (theme) => {
 
-    setSettings((prev) => ({ ...prev, cursorTheme: theme }))
+    setSettings((prev) => ({ ...prev, cursorTheme: theme, cursorSet: true }))
 
   }
 
