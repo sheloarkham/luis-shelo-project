@@ -18,6 +18,7 @@ const Carrera = lazy(() => import('./pages/Carrera'))
 const Gym = lazy(() => import('./pages/Gym'))
 const Yeni = lazy(() => import('./pages/yeni/Yeni'))
 const Chat = lazy(() => import('./pages/Chat'))
+const Paseo = lazy(() => import('./pages/Paseo'))
 
 function LazyPage({ children }) {
   return <Suspense fallback={<PageLoader />}>{children}</Suspense>
@@ -31,6 +32,7 @@ function AppRoutes() {
     <>
       <MistPageTransition phase={mistPhase} />
       <Routes location={displayLocation}>
+        <Route path="/paseo" element={<LazyPage><Paseo /></LazyPage>} />
         <Route path="/" element={<Layout contentRef={contentRef} />}>
           <Route index element={<Home />} />
           <Route path="ocio" element={<LazyPage><Ocio /></LazyPage>} />

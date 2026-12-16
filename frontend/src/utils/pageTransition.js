@@ -29,7 +29,10 @@ export const TRANSITION_DIRECTION = {
 }
 
 export const shouldSkipPageTransition = (fromPath, toPath) =>
-  fromPath === YENI_ROUTE || toPath === YENI_ROUTE
+  fromPath === YENI_ROUTE ||
+  toPath === YENI_ROUTE ||
+  fromPath === '/paseo' ||
+  toPath === '/paseo'
 
 export const getPageTransitionKind = (fromPath, toPath) => {
   if (shouldSkipPageTransition(fromPath, toPath)) {
