@@ -11,7 +11,7 @@ export const ocioCardSx = (extra = {}) => ({
   height: OCIO_CARD_HEIGHT,
   overflow: 'hidden',
   borderRadius: '6px',
-  border: '1px solid rgba(252, 238, 10, 0.28)',
+  border: '1px solid rgba(184, 42, 46, 0.65)',
   transition: 'transform 0.25s ease, box-shadow 0.25s ease',
   ...extra,
 })

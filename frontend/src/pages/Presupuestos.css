@@ -41,8 +41,8 @@
 
 .presupuestos-submit {
   background: rgba(0, 0, 0, 0.88) !important;
-  border: 1px solid rgba(252, 238, 10, 0.28) !important;
-  color: #f3f5f7 !important;
+  border: 1px solid rgba(184, 42, 46, 0.65) !important;
+  color: #e8dfd2 !important;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding-top: 11px !important;
@@ -51,8 +51,8 @@
 }
 
 .presupuestos-submit:hover {
-  background: rgba(252, 238, 10, 0.12) !important;
-  border-color: rgba(252, 238, 10, 0.55) !important;
+  background: rgba(90, 12, 16, 0.58) !important;
+  border-color: rgba(214, 56, 58, 0.86) !important;
 }
 
 .presupuestos-empty {
@@ -87,8 +87,8 @@
   padding: 8px 14px;
   border-radius: 8px;
   background: rgba(0, 0, 0, 0.88);
-  border: 1px solid rgba(252, 238, 10, 0.22);
-  color: #f3f5f7;
+  border: 1px solid rgba(176, 40, 44, 0.58);
+  color: #e8dfd2;
   font-size: 0.9rem;
   line-height: 1.2;
 }
@@ -100,7 +100,7 @@
 
 .presupuestos-pill--amount {
   font-weight: 600;
-  color: #fcee0a;
+  color: #d24a4a;
   white-space: nowrap;
 }
 
@@ -128,14 +128,14 @@
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-size: 0.8rem;
-  color: rgba(180, 230, 240, 0.75);
+  color: rgba(210, 196, 176, 0.8);
 }
 
 .presupuestos-pill--total-amount {
   font-size: 1.05rem;
   font-weight: 600;
-  color: #5ce1ff;
-  border-color: rgba(252, 238, 10, 0.4);
+  color: #e4d7c3;
+  border-color: rgba(200, 48, 52, 0.75);
   background: rgba(0, 0, 0, 0.9);
 }
 

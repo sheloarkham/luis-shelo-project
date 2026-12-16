@@ -44,13 +44,13 @@ const StatCard = ({ title, stats, color }) => {
 
       <div className="neo-stat-card__tiles">
         <div className="neo-stat-tile">
-          <span className="neo-stat-tile__value" style={{ color: '#fcee0a' }}>
+          <span className="neo-stat-tile__value" style={{ color: '#d24a4a' }}>
             {stats.completadas || stats.completados || stats.leidos || 0}
           </span>
           <span className="neo-stat-tile__label">Completados</span>
         </div>
         <div className="neo-stat-tile">
-          <span className="neo-stat-tile__value" style={{ color: '#8b95a3' }}>
+          <span className="neo-stat-tile__value" style={{ color: '#8a7e74' }}>
             {stats.pendientes || 0}
           </span>
           <span className="neo-stat-tile__label">Pendientes</span>
@@ -151,22 +151,22 @@ const Home = () => {
           <StatCard
             title="Series"
             stats={stats?.series || {}}
-            color="#fcee0a"
+            color="#d24a4a"
           />
           <StatCard
             title="Anime"
             stats={stats?.anime || {}}
-            color="#5ce1ff"
+            color="#e4d7c3"
           />
           <StatCard
             title="Juegos"
             stats={stats?.games || {}}
-            color="#ff2e97"
+            color="#8d645c"
           />
           <StatCard
             title="Libros"
             stats={stats?.books || {}}
-            color="#9aa6b2"
+            color="#7a726a"
           />
           </Box>
         </div>

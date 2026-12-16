@@ -12,7 +12,7 @@ export default function PageLoader() {
         py: 8,
       }}
     >
-      <CircularProgress sx={{ color: '#fcee0a' }} size={48} thickness={2} />
+      <CircularProgress sx={{ color: '#d24a4a' }} size={48} thickness={2} />
     </Box>
   )
 }

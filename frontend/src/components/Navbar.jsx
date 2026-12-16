@@ -61,7 +61,7 @@ const Navbar = () => {
     minWidth: 'auto',
     px: 1,
     textShadow: '0 1px 8px rgba(0, 0, 0, 0.45)',
-    '&:hover': { bgcolor: 'rgba(252, 238, 10, 0.12)' },
+    '&:hover': { bgcolor: 'rgba(90, 12, 16, 0.58)' },
   }
 
   useEffect(() => {
@@ -223,7 +223,7 @@ const Navbar = () => {
         background: 'linear-gradient(180deg, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0) 100%)',
         color: navbarTextColor,
         boxShadow: 'none',
-        borderBottom: '1px solid rgba(252, 238, 10, 0.16)',
+        borderBottom: '1px solid rgba(120, 16, 20, 0.55)',
         backdropFilter: 'none',
         transition: 'transform 0.3s ease',
         transform: visible ? 'translateY(0)' : 'translateY(-100%)',
@@ -286,8 +286,8 @@ const Navbar = () => {
                 paper: {
                   sx: {
                     bgcolor: 'rgba(0, 0, 0, 0.96)',
-                    color: '#f3f5f7',
-                    border: '1px solid rgba(252, 238, 10, 0.28)',
+                    color: '#e8dfd2',
+                    border: '1px solid rgba(184, 42, 46, 0.65)',
                     backgroundImage: 'none',
                   },
                 },
@@ -369,9 +369,9 @@ const Navbar = () => {
             boxSizing: 'border-box',
             width: 250,
             bgcolor: '#000000',
-            color: '#f3f5f7',
+            color: '#e8dfd2',
             backgroundImage: 'none',
-            borderRight: '1px solid rgba(252, 238, 10, 0.22)',
+            borderRight: '1px solid rgba(176, 40, 44, 0.58)',
           },
         }}
       >

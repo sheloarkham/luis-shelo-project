@@ -30,13 +30,13 @@
 .customize-toggle__btn:hover {
   transform: scale(1.06);
   border-color: rgba(255, 255, 255, 0.32);
-  background: rgba(252, 238, 10, 0.08);
+  background: rgba(64, 8, 12, 0.72);
 }
 
 .customize-toggle__btn--active {
-  color: #fcee0a;
-  border-color: rgba(252, 238, 10, 0.5);
-  background: rgba(252, 238, 10, 0.12);
+  color: #d24a4a;
+  border-color: rgba(210, 52, 54, 0.84);
+  background: rgba(90, 12, 16, 0.58);
 }
 
 .customize-toggle .customize-panel {

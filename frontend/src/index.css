@@ -1,15 +1,15 @@
 :root {
   --color-navbar-bg: transparent;
-  --color-navbar-text: #f3f5f7;
+  --color-navbar-text: #e8dfd2;
   --color-page-bg: transparent;
-  --color-page-text: #f3f5f7;
-  --color-accent: #fcee0a;
-  --color-accent-soft: rgba(252, 238, 10, 0.82);
+  --color-page-text: #e8dfd2;
+  --color-accent: #d24a4a;
+  --color-accent-soft: rgba(220, 64, 66, 0.9);
   --color-surface: rgba(0, 0, 0, 0.8);
   --color-surface-strong: rgba(0, 0, 0, 0.88);
-  --color-border: rgba(252, 238, 10, 0.22);
-  --color-border-hover: rgba(252, 238, 10, 0.55);
-  --color-muted: rgba(176, 186, 198, 0.74);
+  --color-border: rgba(176, 40, 44, 0.58);
+  --color-border-hover: rgba(214, 56, 58, 0.86);
+  --color-muted: rgba(186, 174, 160, 0.76);
   --page-top-padding: 84px;
   --page-top-padding-mobile: 76px;
   --page-header-gap: 1.5rem;
@@ -115,7 +115,7 @@ button {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(252, 238, 10, 0.35);
+  background: rgba(190, 44, 48, 0.72);
   border-radius: 4px;
 }
 

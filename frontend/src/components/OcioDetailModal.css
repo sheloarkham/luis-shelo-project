@@ -16,10 +16,10 @@
   overflow: auto;
   padding: 1.2rem;
   border-radius: 6px;
-  border: 1px solid rgba(252, 238, 10, 0.42);
+  border: 1px solid rgba(200, 48, 52, 0.78);
   background: linear-gradient(180deg, rgba(6, 8, 12, 0.98), rgba(0, 0, 0, 0.98));
-  color: #f3f5f7;
-  box-shadow: 0 0 24px rgba(252, 238, 10, 0.12), 0 28px 80px rgba(0, 0, 0, 0.85);
+  color: #e8dfd2;
+  box-shadow: 0 0 24px rgba(90, 12, 16, 0.58), 0 28px 80px rgba(0, 0, 0, 0.85);
 }
 
 .ocio-detail__close {
@@ -68,7 +68,7 @@
   font-size: 0.85rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #fcee0a;
+  color: #d24a4a;
 }
 
 .ocio-detail__meta,
@@ -122,7 +122,7 @@
 
 .ocio-detail__key button {
   align-self: flex-start;
-  background: rgba(252, 238, 10, 0.28);
+  background: rgba(184, 42, 46, 0.65);
 }
 
 @media (max-width: 700px) {

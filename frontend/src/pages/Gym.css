@@ -7,7 +7,7 @@
   max-width: 140px;
   padding: 6px 10px;
   border-radius: 6px;
-  border: 1px solid rgba(252, 238, 10, 0.45);
+  border: 1px solid rgba(210, 52, 54, 0.82);
   background: rgba(0, 0, 0, 0.88);
   color: var(--color-page-text);
   font-size: 0.85rem;
@@ -43,7 +43,7 @@
 
 .gym-reset-btn:hover {
   border-color: var(--color-border-hover);
-  background: rgba(252, 238, 10, 0.12);
+  background: rgba(90, 12, 16, 0.58);
 }
 
 .gym-days-grid {
@@ -54,7 +54,7 @@
 
 .gym-day-card {
   position: relative;
-  border: 1px solid rgba(252, 238, 10, 0.22);
+  border: 1px solid rgba(176, 40, 44, 0.58);
   border-radius: 14px;
   padding: 28px 24px;
   background: rgba(0, 0, 0, 0.88);
@@ -66,7 +66,7 @@
 
 .gym-day-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(252, 238, 10, 0.42);
+  border-color: rgba(200, 48, 52, 0.78);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
 }
 
@@ -78,9 +78,9 @@
   display: inline-block;
   padding: 6px 14px;
   margin-bottom: 12px;
-  background: rgba(252, 238, 10, 0.14);
-  border: 1px solid rgba(252, 238, 10, 0.32);
-  color: #f4f6f0;
+  background: rgba(120, 16, 20, 0.42);
+  border: 1px solid rgba(190, 44, 48, 0.7);
+  color: #e8dfd2;
   font-size: 0.72rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -238,7 +238,7 @@
   gap: 6px;
   padding: 6px;
   border-radius: 8px;
-  border: 1px solid rgba(252, 238, 10, 0.24);
+  border: 1px solid rgba(176, 40, 44, 0.6);
   background: rgba(0, 0, 0, 0.8);
   color: var(--color-page-text);
   font-size: 0.68rem;
@@ -254,8 +254,8 @@
 }
 
 .gym-image-option--active {
-  border-color: rgba(252, 238, 10, 0.85);
-  box-shadow: 0 0 0 1px rgba(252, 238, 10, 0.5);
+  border-color: rgba(220, 64, 66, 0.92);
+  box-shadow: 0 0 0 1px rgba(210, 52, 54, 0.84);
 }
 
 .gym-exercise-edit {
@@ -282,7 +282,7 @@
   padding: 0;
   border: none;
   background: none;
-  color: #f4f6f0;
+  color: #e8dfd2;
   font-size: 0.82rem;
   letter-spacing: 0.04em;
   cursor: pointer;

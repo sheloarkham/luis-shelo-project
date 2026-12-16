@@ -38,7 +38,7 @@
   font-size: clamp(1.35rem, 2.5vw, 1.85rem);
   font-weight: 400;
   letter-spacing: 0.08em;
-  color: #f3f5f7;
+  color: #e8dfd2;
   text-transform: uppercase;
 }
 
@@ -52,7 +52,7 @@
 .featured-book-subtitle {
   margin: 0;
   font-size: 0.82rem;
-  color: rgba(180, 230, 240, 0.75);
+  color: rgba(210, 196, 176, 0.8);
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -75,11 +75,11 @@
 
 .featured-book-tag {
   padding: 5px 11px;
-  border: 1px solid rgba(252, 238, 10, 0.28);
+  border: 1px solid rgba(184, 42, 46, 0.65);
   background: rgba(0, 0, 0, 0.84);
   font-size: 0.72rem;
   letter-spacing: 0.06em;
-  color: rgba(180, 230, 240, 0.78);
+  color: rgba(210, 196, 176, 0.82);
   text-transform: uppercase;
   border-radius: 6px;
 }

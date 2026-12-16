@@ -102,7 +102,7 @@ const ActualmenteEnProgreso = () => {
             title: anime.title,
             metaLines: [`Anime • ${anime.studio}`, `${anime.episodes} episodios`],
             chipLabel: 'Viendo',
-            borderColor: '#fcee0a',
+            borderColor: '#d24a4a',
           })
         )}
 
@@ -114,7 +114,7 @@ const ActualmenteEnProgreso = () => {
             title: game.title,
             metaLines: [`Videojuego • ${game.developer}`, `${game.duration} horas`],
             chipLabel: 'Jugando',
-            borderColor: '#fcee0a',
+            borderColor: '#d24a4a',
           })
         )}
 
@@ -126,7 +126,7 @@ const ActualmenteEnProgreso = () => {
             title: book.title,
             metaLines: [`Libro • ${book.author}`, `${book.pages} páginas`],
             chipLabel: 'Leyendo',
-            borderColor: '#fcee0a',
+            borderColor: '#d24a4a',
           })
         )}
 
@@ -138,7 +138,7 @@ const ActualmenteEnProgreso = () => {
             title: serie.title,
             metaLines: [`Serie • ${serie.year}`, `${serie.episodes} episodios`],
             chipLabel: 'Viendo',
-            borderColor: '#fcee0a',
+            borderColor: '#d24a4a',
           })
         )}
       </Box>
