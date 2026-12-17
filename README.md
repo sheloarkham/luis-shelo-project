@@ -6,7 +6,7 @@
 
 <p align="center">
   Sitio personal de <strong>Luis Shelo Rosales</strong>.<br>
-  Tinta negra, rojo sangre y un lugar para el ocio, la carrera, el gym y el cómic.
+  Tinta negra, rojo sangre y un lugar para el ocio, la carrera y el gym.
 </p>
 
 <p align="center">
@@ -37,24 +37,10 @@ El look es de tinta y sangre: fondo negro, acento `#d24a4a`, tipografía Copperp
 | `/gym` | Plan de entrenamiento por día, con kilos y una guía de cada ejercicio. |
 | `/yeni` | Página aparte, con su propia entrada. |
 | `/chat` | Conversación con Gemini. La clave se guarda solo en este navegador. No está en el menú. |
-| `/paseo` | *Un Paseo de la Muni*, el cómic a pantalla completa. Tampoco está en el menú. |
 
 `/proyecto` redirige a `/proyectos` y `/books` a `/proyectos/escritos`.
 
-## Un Paseo de la Muni
-
-Cómic visual que empezó como libro. Se abre en `/paseo`, fuera de la barra del sitio, a pantalla completa.
-
-La portada se ve entera. Cualquier tecla o un clic abre el menú: Información, iniciar la historia o elegir capítulo.
-
-| Capítulo | Título | Páginas |
-| --- | --- | --- |
-| 01 | En lo oscuro | 8 |
-| 02 | Despertar | 4 |
-
-En la lectura la página se puede acercar (de 1× a 2.5×), arrastrar y recorrer con la rueda. En el teléfono el desplazamiento es el nativo.
-
-El piano suena solo en la portada. Al salir de ella se corta y queda un ambiente de grillos, muy bajo. No hay golpes ni disparos.
+El cómic *Un Paseo de la Muni* vive en su propio repositorio: [sheloarkham/comic-terror](https://github.com/sheloarkham/comic-terror).
 
 ## Cómo correrlo
 
@@ -98,11 +84,10 @@ luis-shelo-project/
 │   └── freak-fact.js          # curiosidad de una ficha, vía Groq
 ├── frontend/
 │   ├── public/
-│   │   ├── paseo/             # portada, páginas y audio del cómic
 │   │   └── service-worker.js
 │   └── src/
 │       ├── components/        # barra, cursor, listas de ocio, chat
-│       ├── pages/             # cada ruta, incluido Paseo y Yeni
+│       ├── pages/             # cada ruta, incluida Yeni
 │       ├── data/              # plan de gym y catálogo de ocio
 │       └── services/          # Gemini y la caché del dato freak
 ├── vercel.json
@@ -123,15 +108,6 @@ luis-shelo-project/
 | `luis-shelo-app-settings` | Color del cursor y ajustes del sitio |
 
 Borrar los datos del sitio en el navegador vacía esas listas.
-
-## Audio del cómic
-
-Los dos archivos de `frontend/public/paseo/audio/` son CC0.
-
-| Archivo | Obra | Autor |
-| --- | --- | --- |
-| `piano.mp3` | Vampire's Piano | TAD |
-| `grillos.mp3` | Crickets Ambient Noise | Wolfgang_ / Ted Kerr |
 
 ## Despliegue
 
